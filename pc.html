@@ -356,6 +356,27 @@ details.morer summary{cursor:pointer;font-size:13px;color:var(--muted);margin-to
   .day{grid-template-columns:72px 1fr}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.spotfilter{margin:10px 0 4px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px}
+.spotfilter button{border:1px solid #ccc;background:#fff;border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer}
+.spotfilter button.on{background:#111;color:#fff;border-color:#111}
+.mcount{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#ffe9f3;color:#a1004d;font-size:12px;font-weight:700;vertical-align:middle}
+.plintro{margin:6px 0 8px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel)}
+.plintro summary{cursor:pointer;font-weight:600}
+.plintro ul{margin:8px 0 0;padding-left:18px;font-size:15px}
+.plintro p{margin:8px 0 0;font-size:15px}
+.plcontrols{margin-top:14px}
+.plsearch{width:100%;font:inherit;font-size:16px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink)}
+.plrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:2px 0 4px}
+.plrow button{font:inherit;font-size:14px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
+.plrow button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.plcount{font-size:14px;color:var(--muted)}
+.srccount{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;border:1.5px solid var(--sight);color:var(--sight);font-size:12px;font-weight:700;vertical-align:middle}
+.plitem .links{margin-top:8px}
+.plhint{font-size:14px;color:var(--muted);margin-top:8px}
+.plitem h4 .sn{margin-right:6px}
+.plintro a{color:#7fd8c9;text-decoration:underline;text-underline-offset:2px}
+.plintro a:visited{color:#7fd8c9}
 </style>
 </head>
 <body>
@@ -368,7 +389,7 @@ details.morer summary{cursor:pointer;font-size:13px;color:var(--muted);margin-to
       <p><b>숙소</b> 상하이 번드 사우스 차이나 하버 뷰 호텔 (북와이탄, 예약 완료) · 다른 후보와 비교는 <a href="#hotels">숙소 비교</a>에서</p>
     </div>
     <nav class="jump" aria-label="바로가기">
-      <a href="#plan">일정</a><a href="#disney">디즈니</a><a href="#delivery">배달</a><a href="#eat">먹을 것</a><a href="#insta">릴스 장소</a><a href="#bigmap">전체 지도</a><a href="#hotels">숙소 비교</a><a href="#prep">준비물</a>
+      <a href="#plan">일정</a><a href="#disney">디즈니</a><a href="#delivery">배달</a><a href="#eat">먹을 것</a><a href="#insta">릴스 장소</a><a href="#placelist">장소 리스트</a><a href="#bigmap">전체 지도</a><a href="#hotels">숙소 비교</a><a href="#prep">준비물</a>
     </nav>
     <p class="tomobile">휴대폰에서는 <a href="./">휴대폰용 페이지</a>가 더 보기 편해요.</p>
   </header>
@@ -588,6 +609,798 @@ details.morer summary{cursor:pointer;font-size:13px;color:var(--muted);margin-to
   </div>
   </details>
 
+  <section id="placelist">
+<h2>장소 리스트</h2>
+<p class="lead">채팅방 릴스, 노션, 스프레드시트에서 모은 상하이 장소 144곳이에요. 위의 “인스타 릴스에서 찾은 곳”은 릴스에서 반복 언급된 22곳만 모은 거고, 여기는 144곳 전체예요.</p>
+<details class="plintro"><summary>이 리스트 쓰는 법</summary>
+<p>상하이 릴스(157개) + <a href="https://app.notion.com/p/32291868c24e8016ac26c597016620b4" target="_blank" rel="noopener">노션</a> + <a href="https://docs.google.com/spreadsheets/d/1Y5FB9NoTr2hB5FPlbQt5yMCIvONGEbjMYeb6yaMZaFo/edit?usp=drivesdk" target="_blank" rel="noopener">스프레드시트</a> 합본, 총 144곳. 고덕지도용 정리본이에요.</p>
+<ul><li><b>저장하는 법:</b> 고덕지도 링크가 있으면 눌러서 열고, 없으면 중국어 이름을 고덕지도에 그대로 검색해 별(收藏)을 눌러 저장하세요. 앱 언어를 영문/한국어로 바꾸면 검색이 안 될 수 있어요.</li><li><b>순서:</b> 언급 많은 순. “릴스 N개”는 채팅방 릴스 157개 중 나온 영상 수, “총 N곳 언급”은 채팅방·노션·스프레드시트 중 몇 곳에서 나온 곳인지예요.</li><li><b>개인 여행용 정리본입니다. 재배포·상업 이용 금지.</b></li><li>표기 미확인(런허관, 루시허 등 몇 곳)과 가격·영업시간은 출발 전에 고덕지도에서 한 번 더 확인하세요.</li></ul></details>
+<div class="plcontrols">
+<input id="plSearch" class="plsearch" type="search" placeholder="장소 이름, 중국어 이름, 설명 검색" aria-label="장소 검색">
+<div class="tabs" id="plTabs"><button type="button" data-cat="all" aria-selected="true">전체 <small>144곳</small></button><button type="button" data-cat="tour" aria-selected="false">관광지 <small>48곳</small></button><button type="button" data-cat="food" aria-selected="false">맛집 <small>40곳</small></button><button type="button" data-cat="cafe" aria-selected="false">카페·간식 <small>34곳</small></button><button type="button" data-cat="delivery" aria-selected="false">배달 <small>7곳</small></button><button type="button" data-cat="bar" aria-selected="false">바 <small>6곳</small></button><button type="button" data-cat="shop" aria-selected="false">쇼핑·패션 <small>9곳</small></button></div>
+<div class="plrow"><button type="button" id="plOnly2" aria-pressed="false">2곳 이상 언급만 보기</button><span class="plcount" id="plCount">144곳 중 144곳</span></div>
+</div>
+<div class="sights" id="placeList">
+<h3 class="spcat">관광지 (48곳)</h3>
+<article class="sight plitem" id="pl-1" data-cat="tour" data-src="0" data-reels="0" data-text="디즈니랜드 上海迪士尼乐园 디즈니 테마파크. 인기명소 1위, 디즈니타운은 무료">
+<h4><span class="sn">디즈니랜드</span> <span class="cn">上海迪士尼乐园</span></h4>
+<p>디즈니 테마파크. 인기명소 1위, 디즈니타운은 무료</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/5lW2N0L3QW6">고덕지도 열기</a><a target="_blank" rel="noopener" href="https://surl.amap.com/62MW1Ka1t8lC">스프레드시트 링크</a></div>
+</article>
+<article class="sight plitem" id="pl-2" data-cat="tour" data-src="0" data-reels="0" data-text="난징동루 南京东路 인민광장에서 와이탄까지 이어지는 보행자 쇼핑 거리.">
+<h4><span class="sn">난징동루</span> <span class="cn">南京东路</span></h4>
+<p>인민광장에서 와이탄까지 이어지는 보행자 쇼핑 거리.</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/2u0e4nN3v6m">고덕지도 열기</a><a target="_blank" rel="noopener" href="https://surl.amap.com/CULhwK123eZ">스프레드시트 링크</a></div>
+</article>
+<article class="sight plitem" id="pl-3" data-cat="tour" data-src="0" data-reels="0" data-text="와이탄 外滩 황푸강 서쪽 강변 산책로. 조계 시절 유럽식 건물과 푸둥 스카이라인이 보이는 상하이 야경 1순위.">
+<h4><span class="sn">와이탄</span> <span class="cn">外滩</span></h4>
+<p>황푸강 서쪽 강변 산책로. 조계 시절 유럽식 건물과 푸둥 스카이라인이 보이는 상하이 야경 1순위.</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/4fZJvQ7m2gA">고덕지도 열기</a><a target="_blank" rel="noopener" href="https://surl.amap.com/hK00jKCb4ki">스프레드시트 링크</a></div>
+</article>
+<article class="sight plitem" id="pl-4" data-cat="tour" data-src="0" data-reels="0" data-text="인민광장 人民广场 상하이 도심의 큰 광장. 상하이박물관·대극장이 모인 중심지.">
+<h4><span class="sn">인민광장</span> <span class="cn">人民广场</span></h4>
+<p>상하이 도심의 큰 광장. 상하이박물관·대극장이 모인 중심지.</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/6kP9mN4R8tS">고덕지도 열기</a><a target="_blank" rel="noopener" href="https://surl.amap.com/3erY3wmJ1x8EZ">스프레드시트 링크</a></div>
+</article>
+<article class="sight plitem" id="pl-5" data-cat="tour" data-src="0" data-reels="0" data-text="자연사박물관 上海自然博物馆 공룡 화석 등 자연사 전시가 있는 박물관. 무료예약">
+<h4><span class="sn">자연사박물관</span> <span class="cn">上海自然博物馆</span></h4>
+<p>공룡 화석 등 자연사 전시가 있는 박물관. 무료예약</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/8nR3pQ6T0wU">고덕지도 열기</a><a target="_blank" rel="noopener" href="https://surl.amap.com/4KDWi3c1uaCR">스프레드시트 링크</a></div>
+</article>
+<article class="sight plitem" id="pl-6" data-cat="tour" data-src="0" data-reels="0" data-text="예원 豫园 명나라 시대 전통 정원과 상점가. 월요일에 상점가 위주로 가요. 정원은 월요일 휴무">
+<h4><span class="sn">예원</span> <span class="cn">豫园</span></h4>
+<p>명나라 시대 전통 정원과 상점가. 월요일에 상점가 위주로 가요. 정원은 월요일 휴무</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/9pS4qR7U1xV">고덕지도 열기</a><a target="_blank" rel="noopener" href="https://surl.amap.com/dwdyqQmse1F">스프레드시트 링크</a></div>
+</article>
+<article class="sight plitem" id="pl-7" data-cat="tour" data-src="0" data-reels="0" data-text="동방명주 东方明珠 구슬 두 개가 꿰인 모양의 방송탑. 전망대와 유리 바닥이 있는 푸둥 랜드마크.">
+<h4><span class="sn">동방명주</span> <span class="cn">东方明珠</span></h4>
+<p>구슬 두 개가 꿰인 모양의 방송탑. 전망대와 유리 바닥이 있는 푸둥 랜드마크.</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/0qT5rS8V2yW">고덕지도 열기</a><a target="_blank" rel="noopener" href="https://surl.amap.com/2b7Uxlw1xf1y">스프레드시트 링크</a></div>
+</article>
+<article class="sight plitem" id="pl-8" data-cat="tour" data-src="0" data-reels="0" data-text="상하이타워 上海中心大厦 상하이에서 가장 높은 건물. 채팅방 일정에서는 수요일 일몰 전망대로 확정">
+<h4><span class="sn">상하이타워</span> <span class="cn">上海中心大厦</span></h4>
+<p>상하이에서 가장 높은 건물. 채팅방 일정에서는 수요일 일몰 전망대로 확정</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/1rU6sT9W3zX">고덕지도 열기</a><a target="_blank" rel="noopener" href="https://surl.amap.com/lKP3udI1o5SD">스프레드시트 링크</a></div>
+</article>
+<article class="sight plitem" id="pl-9" data-cat="tour" data-src="0" data-reels="0" data-text="외백대교 外白渡桥 숙소 바로 앞 철제 다리">
+<h4><span class="sn">외백대교</span> <span class="cn">外白渡桥</span></h4>
+<p>숙소 바로 앞 철제 다리</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/8yB3zA6D0gE">고덕지도 열기</a><a target="_blank" rel="noopener" href="https://surl.amap.com/21vWvL81e0ff">스프레드시트 링크</a></div>
+</article>
+<article class="sight plitem" id="pl-10" data-cat="tour" data-src="0" data-reels="0" data-text="정안사 静安寺 천년 고찰. 황금빛 대웅보전과 불상이 인상적인 도심 사찰.">
+<h4><span class="sn">정안사</span> <span class="cn">静安寺</span></h4>
+<p>천년 고찰. 황금빛 대웅보전과 불상이 인상적인 도심 사찰.</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/3dG8eF1I5lJ">고덕지도 열기</a><a target="_blank" rel="noopener" href="https://surl.amap.com/2we0iVLL128x1">스프레드시트 링크</a></div>
+</article>
+<article class="sight plitem" id="pl-11" data-cat="tour" data-src="0" data-reels="0" data-text="천안천수 天安千树 건물 외벽에 나무와 식물이 심긴 독특한 건축물 단지.">
+<h4><span class="sn">천안천수</span> <span class="cn">天安千树</span></h4>
+<p>건물 외벽에 나무와 식물이 심긴 독특한 건축물 단지.</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/5fI0gH3K7nL">고덕지도 열기</a><a target="_blank" rel="noopener" href="https://surl.amap.com/7p6sfDYg16">스프레드시트 링크</a></div>
+</article>
+<article class="sight plitem" id="pl-12" data-cat="tour" data-src="0" data-reels="0" data-text="티엔즈팡 田子坊 좁은 골목 미로 속 소품숍·공방·간식집이 모인 곳.">
+<h4><span class="sn">티엔즈팡</span> <span class="cn">田子坊</span></h4>
+<p>좁은 골목 미로 속 소품숍·공방·간식집이 모인 곳.</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/6gJ1hI4L8oM">고덕지도 열기</a><a target="_blank" rel="noopener" href="https://surl.amap.com/WINSOCMaWx">스프레드시트 링크</a></div>
+</article>
+<article class="sight plitem" id="pl-13" data-cat="tour" data-src="0" data-reels="0" data-text="신천지 新天地 석고문(石库门) 양식 건물과 카페·바가 모인 번화가.">
+<h4><span class="sn">신천지</span> <span class="cn">新天地</span></h4>
+<p>석고문(石库门) 양식 건물과 카페·바가 모인 번화가.</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/7hK2iJ5M9pN">고덕지도 열기</a><a target="_blank" rel="noopener" href="https://surl.amap.com/7uuF4hkwcol">스프레드시트 링크</a></div>
+</article>
+<article class="sight plitem" id="pl-14" data-cat="tour" data-src="0" data-reels="0" data-text="대한민국임시정부 大韩民国临时政府旧址 대한민국임시정부가 있던 옛 건물(기념관). 채팅방 일정 수요일에 포함">
+<h4><span class="sn">대한민국임시정부</span> <span class="cn">大韩民国临时政府旧址</span></h4>
+<p>대한민국임시정부가 있던 옛 건물(기념관). 채팅방 일정 수요일에 포함</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/9jM4kL7O1rP">고덕지도 열기</a><a target="_blank" rel="noopener" href="https://surl.amap.com/dAeItcqRaFE">스프레드시트 링크</a></div>
+</article>
+<article class="sight plitem" id="pl-15" data-cat="tour" data-src="0" data-reels="0" data-text="우캉맨션 武康大楼 뱃머리 모양의 1920년대 붉은 벽돌 건물. 채팅방 일정 수요일 오전">
+<h4><span class="sn">우캉맨션</span> <span class="cn">武康大楼</span></h4>
+<p>뱃머리 모양의 1920년대 붉은 벽돌 건물. 채팅방 일정 수요일 오전</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/0kN5lM8P2sQ">고덕지도 열기</a><a target="_blank" rel="noopener" href="https://surl.amap.com/kvAOk2SR2FM">스프레드시트 링크</a></div>
+</article>
+<article class="sight plitem" id="pl-16" data-cat="tour" data-src="0" data-reels="0" data-text="쉬자후이도서관 徐家汇书院 쉬자후이의 도서관·서점 복합 문화 공간.">
+<h4><span class="sn">쉬자후이도서관</span> <span class="cn">徐家汇书院</span></h4>
+<p>쉬자후이의 도서관·서점 복합 문화 공간.</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/1lO6mN9Q3tR">고덕지도 열기</a><a target="_blank" rel="noopener" href="https://surl.amap.com/105WJq13z5I7">스프레드시트 링크</a></div>
+</article>
+<article class="sight plitem" id="pl-17" data-cat="tour" data-src="0" data-reels="0" data-text="푸동국제공항 上海浦东国际机场 상하이의 국제공항. pvg, terminal 2">
+<h4><span class="sn">푸동국제공항</span> <span class="cn">上海浦东国际机场</span></h4>
+<p>상하이의 국제공항. PVG, Terminal 2</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/3C8c9gL15N1">고덕지도 열기</a></div>
+</article>
+<article class="sight plitem" id="pl-18" data-cat="tour" data-src="0" data-reels="0" data-text="홍차오공항 上海虹桥国际机场 상하이의 공항(국내선 중심). sha">
+<h4><span class="sn">홍차오공항</span> <span class="cn">上海虹桥国际机场</span></h4>
+<p>상하이의 공항(국내선 중심). SHA</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/3C8c9QVqXg6">고덕지도 열기</a></div>
+</article>
+<article class="sight plitem" id="pl-19" data-cat="tour" data-src="0" data-reels="0" data-text="미니소랜드 miniso land 미니소(miniso) 플래그십 스토어.">
+<h4><span class="sn">미니소랜드 MINISO LAND</span></h4>
+<p>미니소(MINISO) 플래그십 스토어.</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/1f3sU6V7Qz9">고덕지도 열기</a></div>
+</article>
+<article class="sight plitem" id="pl-20" data-cat="tour" data-src="0" data-reels="0" data-text="상해박물관 上海博物馆 상하이의 역사를 보여주는 종합 박물관. 무료예약, 월요일 휴관">
+<h4><span class="sn">상해박물관</span> <span class="cn">上海博物馆</span></h4>
+<p>상하이의 역사를 보여주는 종합 박물관. 무료예약, 월요일 휴관</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/7mQ2nP5S9vT">고덕지도 열기</a></div>
+</article>
+<article class="sight plitem" id="pl-21" data-cat="tour" data-src="0" data-reels="0" data-text="the stage 전망대 the stage 观景台 88층 바, 상하이 최고 야경 전망대라는 노션 설명">
+<h4><span class="sn">The Stage 전망대 The Stage</span> <span class="cn">观景台</span></h4>
+<p>88층 바, 상하이 최고 야경 전망대라는 노션 설명</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/2sV7tU0X4aY">고덕지도 열기</a></div>
+</article>
+<article class="sight plitem" id="pl-22" data-cat="tour" data-src="0" data-reels="0" data-text="2원페리 轮渡 황푸강을 건너는 2위안 여객선. 동방명주 건너편">
+<h4><span class="sn">2원페리</span> <span class="cn">轮渡</span></h4>
+<p>황푸강을 건너는 2위안 여객선. 동방명주 건너편</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/3tW8uV1Y5bZ">고덕지도 열기</a></div>
+</article>
+<article class="sight plitem" id="pl-23" data-cat="tour" data-src="0" data-reels="0" data-text="루자쭈이 陆家嘴 푸둥의 금융 중심가. 동방명주·상하이타워 등 고층 빌딩이 모인 곳.">
+<h4><span class="sn">루자쭈이</span> <span class="cn">陆家嘴</span></h4>
+<p>푸둥의 금융 중심가. 동방명주·상하이타워 등 고층 빌딩이 모인 곳.</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/4uX9vW2Z6cA">고덕지도 열기</a></div>
+</article>
+<article class="sight plitem" id="pl-24" data-cat="tour" data-src="0" data-reels="0" data-text="정대광장 正大广场 루자쭈이 지하 상가">
+<h4><span class="sn">정대광장</span> <span class="cn">正大广场</span></h4>
+<p>루자쭈이 지하 상가</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/5vY0wX3A7dB">고덕지도 열기</a></div>
+</article>
+<article class="sight plitem" id="pl-25" data-cat="tour" data-src="0" data-reels="0" data-text="빈강대도 滨江大道 루자쭈이의 한강공원이라는 노션 설명">
+<h4><span class="sn">빈강대도</span> <span class="cn">滨江大道</span></h4>
+<p>루자쭈이의 한강공원이라는 노션 설명</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/6wZ1xY4B8eC">고덕지도 열기</a></div>
+</article>
+<article class="sight plitem" id="pl-26" data-cat="tour" data-src="0" data-reels="0" data-text="디즈니스토어 迪士尼商店 디즈니 공식 굿즈 스토어.">
+<h4><span class="sn">디즈니스토어</span> <span class="cn">迪士尼商店</span></h4>
+<p>디즈니 공식 굿즈 스토어.</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/7xA2yZ5C9fD">고덕지도 열기</a></div>
+</article>
+<article class="sight plitem" id="pl-27" data-cat="tour" data-src="0" data-reels="0" data-text="북와이탄 北外滩 와이탄 북쪽 강변 산책로. 숙소(북와이탄) 근처">
+<h4><span class="sn">북와이탄</span> <span class="cn">北外滩</span></h4>
+<p>와이탄 북쪽 강변 산책로. 숙소(북와이탄) 근처</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/9zC4aB7E1hF">고덕지도 열기</a></div>
+</article>
+<article class="sight plitem" id="pl-28" data-cat="tour" data-src="0" data-reels="0" data-text="공청삼림공원 共青森林公园 울창한 숲과 호수가 있는 대형 도시 공원.">
+<h4><span class="sn">공청삼림공원</span> <span class="cn">共青森林公园</span></h4>
+<p>울창한 숲과 호수가 있는 대형 도시 공원.</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/0aD5bC8F2iG">고덕지도 열기</a></div>
+</article>
+<article class="sight plitem" id="pl-29" data-cat="tour" data-src="0" data-reels="0" data-text="장원 张园 석고문 건축을 복원한 정원·문화 공간.">
+<h4><span class="sn">장원</span> <span class="cn">张园</span></h4>
+<p>석고문 건축을 복원한 정원·문화 공간.</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/1bE6cD9G3jH">고덕지도 열기</a></div>
+</article>
+<article class="sight plitem" id="pl-30" data-cat="tour" data-src="0" data-reels="0" data-text="愚园路 ( 카페·편집숍이 모인 가로수길. ⚠️ 노션에서 ‘슈슈통’으로 표기됨. 중국어 이름은 愚园路">
+<h4><span class="sn"></span> <span class="cn">愚园路 (</span></h4>
+<p>카페·편집숍이 모인 가로수길. ⚠️ 노션에서 ‘슈슈통’으로 표기됨. 중국어 이름은 愚园路</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/2cF7dE0H4kI">고덕지도 열기</a></div>
+</article>
+<article class="sight plitem" id="pl-31" data-cat="tour" data-src="0" data-reels="0" data-text="m50 m50 创意园 갤러리 거리">
+<h4><span class="sn">M50 M50</span> <span class="cn">创意园</span></h4>
+<p>갤러리 거리</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/4eH9fG2J6mK">고덕지도 열기</a></div>
+</article>
+<article class="sight plitem" id="pl-32" data-cat="tour" data-src="0" data-reels="0" data-text="the loop 신천지 옆 빨간 건물 단지. 장 누벨이 설계한 쇼핑·문화 공간(恒基·旭辉天地).">
+<h4><span class="sn">THE LOOP</span></h4>
+<p>신천지 옆 빨간 건물 단지. 장 누벨이 설계한 쇼핑·문화 공간(恒基·旭辉天地).</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/8iL3jK6N0qO">고덕지도 열기</a></div>
+</article>
+<article class="sight plitem" id="pl-33" data-cat="tour" data-src="0" data-reels="0" data-text="온실정원 上海植物园温室花园 상하이식물원 안의 온실 정원. ‘멀리 있지만 가볼 만한 곳’이라는 노션 설명">
+<h4><span class="sn">온실정원</span> <span class="cn">上海植物园温室花园</span></h4>
+<p>상하이식물원 안의 온실 정원. ‘멀리 있지만 가볼 만한 곳’이라는 노션 설명</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/2mP7nO0R4uS">고덕지도 열기</a></div>
+</article>
+<article class="sight plitem" id="pl-34" data-cat="tour" data-src="0" data-reels="0" data-text="상해 중화예술궁 中华艺术宫 옛 엑스포 중국관 건물에 들어선 대형 미술관.">
+<h4><span class="sn">상해 중화예술궁</span> <span class="cn">中华艺术宫</span></h4>
+<p>옛 엑스포 중국관 건물에 들어선 대형 미술관.</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/3nQ8oP1S5vT">고덕지도 열기</a></div>
+</article>
+<article class="sight plitem" id="pl-35" data-cat="tour" data-src="0" data-reels="0" data-text="天鹅 ( 노션 목록에 이름만 있는 관광지. ⚠️ 노션 표기는 ‘천고정’, 중국어 이름은 天鹅로만 적혀 있음">
+<h4><span class="sn"></span> <span class="cn">天鹅 (</span></h4>
+<p>노션 목록에 이름만 있는 관광지. ⚠️ 노션 표기는 ‘천고정’, 중국어 이름은 天鹅로만 적혀 있음</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/4oR9pQ2T6wU">고덕지도 열기</a></div>
+</article>
+<article class="sight plitem" id="pl-36" data-cat="tour" data-src="0" data-reels="0" data-text="치바오 七宝古镇 운하와 옛 거리가 있는 고성(옛 마을).">
+<h4><span class="sn">치바오</span> <span class="cn">七宝古镇</span></h4>
+<p>운하와 옛 거리가 있는 고성(옛 마을).</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/5pS0qR3U7xV">고덕지도 열기</a></div>
+</article>
+<article class="sight plitem" id="pl-37" data-cat="tour" data-src="0" data-reels="0" data-text="주가각 朱家角古镇 물길과 다리가 있는 수향 고성(옛 마을).">
+<h4><span class="sn">주가각</span> <span class="cn">朱家角古镇</span></h4>
+<p>물길과 다리가 있는 수향 고성(옛 마을).</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/6qT1rS4V8yW">고덕지도 열기</a></div>
+</article>
+<article class="sight plitem" id="pl-38" data-cat="tour" data-src="0" data-reels="0" data-text="상하이레고랜드 上海乐高乐园度假区 레고 테마파크·리조트. 진산구에 있어 시내에서 차로 약 1시간이라 이번 일정에는 안 넣었어요">
+<h4><span class="sn">상하이레고랜드</span> <span class="cn">上海乐高乐园度假区</span></h4>
+<p>레고 테마파크·리조트. 진산구에 있어 시내에서 차로 약 1시간이라 이번 일정에는 안 넣었어요</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/akgHqbECc3r">고덕지도 열기</a></div>
+</article>
+<article class="sight plitem" id="pl-39" data-cat="tour" data-src="0" data-reels="0" data-text="난징시루 南京西路 고급 백화점·쇼핑 거리 (플라자66, 중신타이푸광장). 화요일 우전 투어 미팅 장소(南京西路2-68号)가 이 거리예요">
+<h4><span class="sn">난징시루</span> <span class="cn">南京西路</span></h4>
+<p>고급 백화점·쇼핑 거리 (플라자66, 중신타이푸광장). 화요일 우전 투어 미팅 장소(南京西路2-68号)가 이 거리예요</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/hT2VwsqN95K">고덕지도 열기</a></div>
+</article>
+<article class="sight plitem" id="pl-40" data-cat="tour" data-src="0" data-reels="0" data-text="황푸강 黄浦江 와이탄과 푸둥 사이 강. 황푸강 유람선 타는 곳">
+<h4><span class="sn">황푸강</span> <span class="cn">黄浦江</span></h4>
+<p>와이탄과 푸둥 사이 강. 황푸강 유람선 타는 곳</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/kV7jbOS1r1k3">고덕지도 열기</a></div>
+</article>
+<article class="sight plitem" id="pl-41" data-cat="tour" data-src="0" data-reels="0" data-text="진마오타워 金茂大厦 푸둥 3대 고층 빌딩 중 하나 (상하이타워·월드파이낸셜센터와 함께)">
+<h4><span class="sn">진마오타워</span> <span class="cn">金茂大厦</span></h4>
+<p>푸둥 3대 고층 빌딩 중 하나 (상하이타워·월드파이낸셜센터와 함께)</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/clJviDM1lfJD">고덕지도 열기</a></div>
+</article>
+<article class="sight plitem" id="pl-42" data-cat="tour" data-src="0" data-reels="0" data-text="안푸루 安福路 옛 프랑스조계 카페·편집숍 거리 (13de marzo, tagi 근처). 수요일 일정">
+<h4><span class="sn">안푸루</span> <span class="cn">安福路</span></h4>
+<p>옛 프랑스조계 카페·편집숍 거리 (13DE MARZO, TAGI 근처). 수요일 일정</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/qSo3psu189Nq">고덕지도 열기</a></div>
+</article>
+<article class="sight plitem" id="pl-43" data-cat="tour" data-src="0" data-reels="0" data-text="우캉루 武康路 우캉맨션 앞 가로수길. 수요일 오전 일정">
+<h4><span class="sn">우캉루</span> <span class="cn">武康路</span></h4>
+<p>우캉맨션 앞 가로수길. 수요일 오전 일정</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/3iuORR0yguY">고덕지도 열기</a></div>
+</article>
+<article class="sight plitem" id="pl-44" data-cat="tour" data-src="0" data-reels="0" data-text="용캉루 永康路 옛 프랑스조계 카페 거리 (cubic 3 등). 수요일 오후 일정">
+<h4><span class="sn">용캉루</span> <span class="cn">永康路</span></h4>
+<p>옛 프랑스조계 카페 거리 (CUBIC 3 등). 수요일 오후 일정</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/feMDXwiq1D9">고덕지도 열기</a></div>
+</article>
+<article class="sight plitem" id="pl-45" data-cat="tour" data-src="0" data-reels="0" data-text="푸동미술관 浦东美术馆 루자쭈이 강변 미술관">
+<h4><span class="sn">푸동미술관</span> <span class="cn">浦东美术馆</span></h4>
+<p>루자쭈이 강변 미술관</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/30s5bOG1gblF">고덕지도 열기</a></div>
+</article>
+<article class="sight plitem" id="pl-46" data-cat="tour" data-src="0" data-reels="0" data-text="상하이역사박물관 上海市历史博物馆 상하이 근현대사 박물관 (인민광장 근처)">
+<h4><span class="sn">상하이역사박물관</span> <span class="cn">上海市历史博物馆</span></h4>
+<p>상하이 근현대사 박물관 (인민광장 근처)</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/bBsgyX81AdB9">고덕지도 열기</a></div>
+</article>
+<article class="sight plitem" id="pl-47" data-cat="tour" data-src="0" data-reels="0" data-text="상하이천문관 上海天文馆 천문관. 푸동 린강에 있어 시내에서 멀어요">
+<h4><span class="sn">상하이천문관</span> <span class="cn">上海天文馆</span></h4>
+<p>천문관. 푸동 린강에 있어 시내에서 멀어요</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/a3s8yIyS4jJ">고덕지도 열기</a></div>
+</article>
+<article class="sight plitem" id="pl-48" data-cat="tour" data-src="0" data-reels="0" data-text="상해해양수족관 上海海洋水族馆 루자쭈이 해양 수족관 (동방명주 옆)">
+<h4><span class="sn">상해해양수족관</span> <span class="cn">上海海洋水族馆</span></h4>
+<p>루자쭈이 해양 수족관 (동방명주 옆)</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/FpEJoqN7YZ">고덕지도 열기</a></div>
+</article>
+<h3 class="spcat">맛집 (40곳)</h3>
+<article class="sight plitem" id="pl-49" data-cat="food" data-src="2" data-reels="7" data-text="헌지우이치엔 양꼬치 很久以前羊肉串 양꼬치. 대기 4–9시간, 원격 줄서기 가능. 채팅방 릴스에서 가장 많이 반복된 맛집 제일백화점점(b관 6층), 한국인 인기 지점. [웨이팅 꿀팁] 원격 줄서기는 위챗 미니프로그램 &amp;#x27;很久以前羊肉串&amp;#x27;(또는 &amp;#x27;很久以前排队取号&amp;#x27;)에서 线上取号 → 第一百货店 선택 → 인원수 선택. 알리페이 검색으로도 가능하고, 메이투안·따종디엔핑으론 안 돼. 위챗은 한국에서 미리 설치. 제일백화점점은 시간 지정 예약이 안 되고 원격 줄서기/현장 접수만 가능. 순번제라 입장 시간은 앞 팀 수에 따라 달라져: 오전에 걸면 저녁까지 5–6시간 걸린 경우도 있고, 12:50 등록→14:00 입장(41팀), 14:06 등록에 앞 153팀→6시간 8분 뒤 입장한 사례도 있어. 월요일은 주말보다 덜 붐빌 수 있지만 늦게 걸면 밤 11–12시가 돼도 못 들어갈 수 있으니, 월요일 푸둥 도착(09:40)하자마자 바로 걸어두는 게 핵심. 번호가 10–13팀 남았을 때 매장 앞에 도착. 시간대별 대기는 17–18시 10–20분, 19–21시 60–120분으로 가장 길고, 21시 이후 20–40분. 17시 영업 시작 전 도착하면 대기가 짧음. 기다리는 동안 팝콘·차·아이스크림을 주고 직원이 고기를 다 구워줌. 대안: 818점(대기 적음), 다푸루점(톈쯔팡 근처), 윈난난루 신장 양꼬치 노점(5분 거리, 한 꼬치 5–6위안). 很久以前羊肉串(第一百货店)">
+<h4><span class="sn">헌지우이치엔 양꼬치</span> <span class="cn">很久以前羊肉串</span><span class="mcount">릴스 7개</span><span class="srccount">총 두곳 언급</span></h4>
+<p>양꼬치. 대기 4–9시간, 원격 줄서기 가능. 채팅방 릴스에서 가장 많이 반복된 맛집 제일백화점점(B관 6층), 한국인 인기 지점. [웨이팅 꿀팁] 원격 줄서기는 위챗 미니프로그램 &#x27;很久以前羊肉串&#x27;(또는 &#x27;很久以前排队取号&#x27;)에서 线上取号 → 第一百货店 선택 → 인원수 선택. 알리페이 검색으로도 가능하고, 메이투안·따종디엔핑으론 안 돼. 위챗은 한국에서 미리 설치. 제일백화점점은 시간 지정 예약이 안 되고 원격 줄서기/현장 접수만 가능. 순번제라 입장 시간은 앞 팀 수에 따라 달라져: 오전에 걸면 저녁까지 5–6시간 걸린 경우도 있고, 12:50 등록→14:00 입장(41팀), 14:06 등록에 앞 153팀→6시간 8분 뒤 입장한 사례도 있어. 월요일은 주말보다 덜 붐빌 수 있지만 늦게 걸면 밤 11–12시가 돼도 못 들어갈 수 있으니, 월요일 푸둥 도착(09:40)하자마자 바로 걸어두는 게 핵심. 번호가 10–13팀 남았을 때 매장 앞에 도착. 시간대별 대기는 17–18시 10–20분, 19–21시 60–120분으로 가장 길고, 21시 이후 20–40분. 17시 영업 시작 전 도착하면 대기가 짧음. 기다리는 동안 팝콘·차·아이스크림을 주고 직원이 고기를 다 구워줌. 대안: 818점(대기 적음), 다푸루점(톈쯔팡 근처), 윈난난루 신장 양꼬치 노점(5분 거리, 한 꼬치 5–6위안).</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/Dg1xVSpOe7T">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “很久以前羊肉串(第一百货店)” 검색</p>
+</article>
+<article class="sight plitem" id="pl-50" data-cat="food" data-src="2" data-reels="5" data-text="점도덕 点都德 홍미창펀, 새우완탕, 꿔바로우. 광둥식 딤섬 체인 点都德">
+<h4><span class="sn">점도덕</span> <span class="cn">点都德</span><span class="mcount">릴스 5개</span><span class="srccount">총 두곳 언급</span></h4>
+<p>홍미창펀, 새우완탕, 꿔바로우. 광둥식 딤섬 체인</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/Dg1xVSpOe7T">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “点都德” 검색</p>
+</article>
+<article class="sight plitem" id="pl-51" data-cat="food" data-src="1" data-reels="5" data-text="원기운교 袁记云饺 새우날치알완탕, 마라땅콩비빔만두 袁记云饺">
+<h4><span class="sn">원기운교</span> <span class="cn">袁记云饺</span><span class="mcount">릴스 5개</span><span class="srccount">총 한곳 언급</span></h4>
+<p>새우날치알완탕, 마라땅콩비빔만두</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/Dg1xVSpOe7T">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “袁记云饺” 검색</p>
+</article>
+<article class="sight plitem" id="pl-52" data-cat="food" data-src="2" data-reels="3" data-text="장씨네 게살국수 庄氏隆兴 곽범이 추천한 게살국수 집. 게살국수, 트러플 털게 딤섬, 털게밥. 외탄점(쓰촨중루점, 四川中路156号)과 펑양루점(浙江中路441号)도 있음.">
+<h4><span class="sn">장씨네 게살국수</span> <span class="cn">庄氏隆兴</span><span class="mcount">릴스 3개</span><span class="srccount">총 두곳 언급</span></h4>
+<p>곽범이 추천한 게살국수 집. 게살국수, 트러플 털게 딤섬, 털게밥. 외탄점(쓰촨중루점, 四川中路156号)과 펑양루점(浙江中路441号)도 있음.</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/1sruwbI2f0c">고덕지도 열기</a><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DfwhcCLTk8-">릴스 보기</a></div>
+</article>
+<article class="sight plitem" id="pl-53" data-cat="food" data-src="2" data-reels="3" data-text="홍쿠이지아 红盔甲·小龙虾 마늘 룽샤 ¥198, xo 볶음밥, 면 추가 필수. 노션 표기는 盔甲·小龙虾(마라롱샤) 红盔甲·小龙虾">
+<h4><span class="sn">홍쿠이지아</span> <span class="cn">红盔甲·小龙虾</span><span class="mcount">릴스 3개</span><span class="srccount">총 두곳 언급</span></h4>
+<p>마늘 룽샤 ¥198, XO 볶음밥, 면 추가 필수. 노션 표기는 盔甲·小龙虾(마라롱샤)</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DfwhcCLTk8-">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “红盔甲·小龙虾” 검색</p>
+</article>
+<article class="sight plitem" id="pl-54" data-cat="food" data-src="1" data-reels="3" data-text="좌정우원 左庭右院鲜牛肉火锅 당일도축 소고기 훠궈, 새우완자, 버터마라·토마토탕. 左庭右院鲜牛肉火锅(新世界城店)">
+<h4><span class="sn">좌정우원</span> <span class="cn">左庭右院鲜牛肉火锅</span><span class="mcount">릴스 3개</span><span class="srccount">총 한곳 언급</span></h4>
+<p>당일도축 소고기 훠궈, 새우완자, 버터마라·토마토탕.</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/Dg1xVSpOe7T">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “左庭右院鲜牛肉火锅(新世界城店)” 검색</p>
+</article>
+<article class="sight plitem" id="pl-55" data-cat="food" data-src="2" data-reels="2" data-text="경운화 京云华 베이징덕 2인세트(오리+계란볶음밥+마파두부+홍소육) 5만원대. 노션 표기는 京云华烤鸭·点心 京云华">
+<h4><span class="sn">경운화</span> <span class="cn">京云华</span><span class="mcount">릴스 2개</span><span class="srccount">총 두곳 언급</span></h4>
+<p>베이징덕 2인세트(오리+계란볶음밥+마파두부+홍소육) 5만원대. 노션 표기는 京云华烤鸭·点心</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/Df6Dc2qOrye">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “京云华” 검색</p>
+</article>
+<article class="sight plitem" id="pl-56" data-cat="food" data-src="2" data-reels="2" data-text="런허관 人和馆 / 润禾馆 ⚠️ 표기 미확인 — 같은 곳인지 확정 불가. 채팅방 릴스에서는 润禾馆으로 추정, 노션에서는 人和馆. 털게비빔밥, 홍소육. 미쉐린 2021–2025라는 건 채팅방 쪽 정보. 저장 전에 고덕지도에서 두 표기를 각각 확인하세요 人和馆 또는 润禾馆">
+<h4><span class="sn">런허관</span> <span class="cn">人和馆 / 润禾馆</span><span class="mcount">릴스 2개</span><span class="srccount">총 두곳 언급</span></h4>
+<p>⚠️ <b>표기 미확인 — 같은 곳인지 확정 불가.</b> 채팅방 릴스에서는 润禾馆으로 추정, 노션에서는 人和馆. 털게비빔밥, 홍소육. 미쉐린 2021–2025라는 건 채팅방 쪽 정보. 저장 전에 고덕지도에서 두 표기를 각각 확인하세요</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DZ-EEsFTwAF">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “人和馆 또는 润禾馆” 검색</p>
+</article>
+<article class="sight plitem" id="pl-57" data-cat="food" data-src="1" data-reels="2" data-text="이백게 李百蟹 게살국수 2인 세트 258위안, 게살비빔밥 李百蟹">
+<h4><span class="sn">이백게</span> <span class="cn">李百蟹</span><span class="mcount">릴스 2개</span><span class="srccount">총 한곳 언급</span></h4>
+<p>게살국수 2인 세트 258위안, 게살비빔밥</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DaM8UiXRGnV">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “李百蟹” 검색</p>
+</article>
+<article class="sight plitem" id="pl-58" data-cat="food" data-src="1" data-reels="2" data-text="동북사계교자왕 东北四季饺子王 계란볶음밥, 꿔바로우, 마파두부, 빠스(고구마맛탕). 인당 8–9천원 东北四季饺子王">
+<h4><span class="sn">동북사계교자왕</span> <span class="cn">东北四季饺子王</span><span class="mcount">릴스 2개</span><span class="srccount">총 한곳 언급</span></h4>
+<p>계란볶음밥, 꿔바로우, 마파두부, 빠스(고구마맛탕). 인당 8–9천원</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/p/DgegXNaGGWi">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “东北四季饺子王” 검색</p>
+</article>
+<article class="sight plitem" id="pl-59" data-cat="food" data-src="1" data-reels="2" data-text="레드립스 红唇串串香•麻辣拌 마라 전골·마라반(串串香·麻辣拌) 전문점. 红唇串串香•麻辣拌">
+<h4><span class="sn">레드립스</span> <span class="cn">红唇串串香•麻辣拌</span><span class="mcount">릴스 2개</span><span class="srccount">총 한곳 언급</span></h4>
+<p>마라 전골·마라반(串串香·麻辣拌) 전문점.</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DaUXfffzmMJ">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “红唇串串香•麻辣拌” 검색</p>
+</article>
+<article class="sight plitem" id="pl-60" data-cat="food" data-src="2" data-reels="0" data-text="대호춘 大壶春 상하이식 생전바오 전문점. 생전바오, 미쉐린 빕 구르망 大壶春">
+<h4><span class="sn">대호춘</span> <span class="cn">大壶春</span><span class="srccount">총 두곳 언급</span></h4>
+<p>상하이식 생전바오 전문점. 생전바오, 미쉐린 빕 구르망</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DfwhcCLTk8-">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “大壶春” 검색</p>
+</article>
+<article class="sight plitem" id="pl-61" data-cat="food" data-src="2" data-reels="0" data-text="주광옥훠궈 朱光玉火锅馆 훠궈(중국식 샤부샤부) 체인. 朱光玉火锅馆">
+<h4><span class="sn">주광옥훠궈</span> <span class="cn">朱光玉火锅馆</span><span class="srccount">총 두곳 언급</span></h4>
+<p>훠궈(중국식 샤부샤부) 체인.</p>
+<p class="plhint">고덕지도에서 “朱光玉火锅馆” 검색</p>
+</article>
+<article class="sight plitem" id="pl-62" data-cat="food" data-src="2" data-reels="0" data-text="소양생전 小杨生煎 생전만두 체인. 새우 생젠 추천 小杨生煎">
+<h4><span class="sn">소양생전</span> <span class="cn">小杨生煎</span><span class="srccount">총 두곳 언급</span></h4>
+<p>생전만두 체인. 새우 생젠 추천</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DfrZDZQIvJy">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “小杨生煎” 검색</p>
+</article>
+<article class="sight plitem" id="pl-63" data-cat="food" data-src="2" data-reels="0" data-text="예상하이 夜上海 베이징덕 전문 식당. 夜上海">
+<h4><span class="sn">예상하이</span> <span class="cn">夜上海</span><span class="srccount">총 두곳 언급</span></h4>
+<p>베이징덕 전문 식당.</p>
+<p class="plhint">고덕지도에서 “夜上海” 검색</p>
+</article>
+<article class="sight plitem" id="pl-64" data-cat="food" data-src="1" data-reels="0" data-text="판러우 蘩楼 炒河粉(볶음 쌀국수), 새우 창펀, 팬프라이드 떡. 평일 대기 없음. 채팅방 일정 수요일 점심 蘩楼">
+<h4><span class="sn">판러우</span> <span class="cn">蘩楼</span><span class="srccount">총 한곳 언급</span></h4>
+<p>炒河粉(볶음 쌀국수), 새우 창펀, 팬프라이드 떡. 평일 대기 없음. 채팅방 일정 수요일 점심</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/Db2mq2CT7aF">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “蘩楼” 검색</p>
+</article>
+<article class="sight plitem" id="pl-65" data-cat="food" data-src="1" data-reels="0" data-text="라오지스 老吉士 홍소육, 파기름 볶음면. 채팅방 일정 수요일 점심 대안(iapm 3층 지점도 있음) 老吉士">
+<h4><span class="sn">라오지스</span> <span class="cn">老吉士</span><span class="srccount">총 한곳 언급</span></h4>
+<p>홍소육, 파기름 볶음면. 채팅방 일정 수요일 점심 대안(IAPM 3층 지점도 있음)</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DfwhcCLTk8-">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “老吉士” 검색</p>
+</article>
+<article class="sight plitem" id="pl-66" data-cat="food" data-src="1" data-reels="0" data-text="야야스파스타 파스타 전문점. 야야스파스타">
+<h4><span class="sn">야야스파스타</span><span class="srccount">총 한곳 언급</span></h4>
+<p>파스타 전문점.</p>
+<p class="plhint">고덕지도에서 “야야스파스타” 검색</p>
+</article>
+<article class="sight plitem" id="pl-67" data-cat="food" data-src="1" data-reels="0" data-text="우유선 屋有鲜 게살 샤오롱바오 전문점. 屋有鲜">
+<h4><span class="sn">우유선</span> <span class="cn">屋有鲜</span><span class="srccount">총 한곳 언급</span></h4>
+<p>게살 샤오롱바오 전문점.</p>
+<p class="plhint">고덕지도에서 “屋有鲜” 검색</p>
+</article>
+<article class="sight plitem" id="pl-68" data-cat="food" data-src="1" data-reels="0" data-text="상하이탄 上海滩( 베이징덕, 데이트 추천, 하루 전 예약 권장. ⚠️ 중국어 표기가 릴스에 없어 추정임 上海滩">
+<h4><span class="sn">상하이탄</span> <span class="cn">上海滩(</span><span class="srccount">총 한곳 언급</span></h4>
+<p>베이징덕, 데이트 추천, 하루 전 예약 권장. ⚠️ 중국어 표기가 릴스에 없어 추정임</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DeW9ZDOPW0l">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “上海滩” 검색</p>
+</article>
+<article class="sight plitem" id="pl-69" data-cat="food" data-src="1" data-reels="0" data-text="homes (홈즈) 홍소육 계열. ⚠️ 릴스 요약이 잘려 확신 낮음 homes">
+<h4><span class="sn">Homes (홈즈)</span><span class="srccount">총 한곳 언급</span></h4>
+<p>홍소육 계열. ⚠️ 릴스 요약이 잘려 확신 낮음</p>
+<p class="plhint">고덕지도에서 “Homes” 검색</p>
+</article>
+<article class="sight plitem" id="pl-70" data-cat="food" data-src="1" data-reels="0" data-text="페이다츄 费大厨 후난요리 체인. 고추돼지볶음(辣椒炒肉)이 대표 메뉴 费大厨">
+<h4><span class="sn">페이다츄</span> <span class="cn">费大厨</span><span class="srccount">총 한곳 언급</span></h4>
+<p>후난요리 체인. 고추돼지볶음(辣椒炒肉)이 대표 메뉴</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/Dg1xVSpOe7T">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “费大厨” 검색</p>
+</article>
+<article class="sight plitem" id="pl-71" data-cat="food" data-src="1" data-reels="0" data-text="꾸이만롱 桂满陇 항저우 요리 체인 桂满陇">
+<h4><span class="sn">꾸이만롱</span> <span class="cn">桂满陇</span><span class="srccount">총 한곳 언급</span></h4>
+<p>항저우 요리 체인</p>
+<p class="plhint">고덕지도에서 “桂满陇” 검색</p>
+</article>
+<article class="sight plitem" id="pl-72" data-cat="food" data-src="1" data-reels="0" data-text="마오토우 毛头老爹饭店 상하이식 본방요리 식당. 트러플 홍소육이 대표 메뉴. 毛头老爹饭店">
+<h4><span class="sn">마오토우</span> <span class="cn">毛头老爹饭店</span><span class="srccount">총 한곳 언급</span></h4>
+<p>상하이식 본방요리 식당. 트러플 홍소육이 대표 메뉴.</p>
+<p class="plhint">고덕지도에서 “毛头老爹饭店” 검색</p>
+</article>
+<article class="sight plitem" id="pl-73" data-cat="food" data-src="1" data-reels="0" data-text="동북인가 东北人家 동북(중국 동북 지방) 요리 식당 东北人家">
+<h4><span class="sn">동북인가</span> <span class="cn">东北人家</span><span class="srccount">총 한곳 언급</span></h4>
+<p>동북(중국 동북 지방) 요리 식당</p>
+<p class="plhint">고덕지도에서 “东北人家” 검색</p>
+</article>
+<article class="sight plitem" id="pl-74" data-cat="food" data-src="1" data-reels="0" data-text="와이포지아 外婆家 항저우식 가정식 체인. 릴스에서 탕추리추(糖醋里脊) 언급 外婆家">
+<h4><span class="sn">와이포지아</span> <span class="cn">外婆家</span><span class="srccount">총 한곳 언급</span></h4>
+<p>항저우식 가정식 체인. 릴스에서 탕추리추(糖醋里脊) 언급</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DfrZDZQIvJy">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “外婆家” 검색</p>
+</article>
+<article class="sight plitem" id="pl-75" data-cat="food" data-src="1" data-reels="0" data-text="그랜드마더 上海姥姥家常饭馆(九江路新店) 곽범이 간 홍소육 집. 매일 11:00–21:30. 26년 4월 중순 九江路 2층으로 이사. 추천 홍소육, 마파두부, 볶음밥. 다만 최근 현지 후기: 가격이 예전보다 많이 올라 충전식 카드·따종 쿠폰이 없어 비싸게 먹어야 하고 술값도 비쌈. 마파두부는 맛있지만 5성급 호텔 가격 수준이고, 젠빙(煎饼)은 맛있지만 굳이 여기까지 갈 필요는 없음. 노션 맛집 중 유일하게 링크가 있는 곳">
+<h4><span class="sn">그랜드마더</span> <span class="cn">上海姥姥家常饭馆(九江路新店)</span><span class="srccount">총 한곳 언급</span></h4>
+<p>곽범이 간 홍소육 집. 매일 11:00–21:30. 26년 4월 중순 九江路 2층으로 이사. 추천 홍소육, 마파두부, 볶음밥. 다만 최근 현지 후기: 가격이 예전보다 많이 올라 충전식 카드·따종 쿠폰이 없어 비싸게 먹어야 하고 술값도 비쌈. 마파두부는 맛있지만 5성급 호텔 가격 수준이고, 젠빙(煎饼)은 맛있지만 굳이 여기까지 갈 필요는 없음. <b>노션 맛집 중 유일하게 링크가 있는 곳</b></p>
+<div class="links"><a target="_blank" rel="noopener" href="https://surl.amap.com/icMPmPIY1Xd">고덕지도 열기</a></div>
+</article>
+<article class="sight plitem" id="pl-76" data-cat="food" data-src="1" data-reels="0" data-text="쓰촨시티즌 龙门阵茶屋川菜馆 사천요리 찻집·식당 龙门阵茶屋川菜馆">
+<h4><span class="sn">쓰촨시티즌</span> <span class="cn">龙门阵茶屋川菜馆</span><span class="srccount">총 한곳 언급</span></h4>
+<p>사천요리 찻집·식당</p>
+<p class="plhint">고덕지도에서 “龙门阵茶屋川菜馆” 검색</p>
+</article>
+<article class="sight plitem" id="pl-77" data-cat="food" data-src="1" data-reels="0" data-text="하이디라오 海底捞火锅 중국 대표 훠궈 체인. 채팅방 일정 월요일 저녁은 난징동루 제일백화점점(南京东路830号 第一百货5楼) 海底捞火锅">
+<h4><span class="sn">하이디라오</span> <span class="cn">海底捞火锅</span><span class="srccount">총 한곳 언급</span></h4>
+<p>중국 대표 훠궈 체인. 채팅방 일정 월요일 저녁은 난징동루 제일백화점점(南京东路830号 第一百货5楼)</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/Ddd6meWuZi3">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “海底捞火锅” 검색</p>
+</article>
+<article class="sight plitem" id="pl-78" data-cat="food" data-src="1" data-reels="0" data-text="홍지에라오훠궈 鸿姐老火锅 충칭식 라오훠궈(老火锅) 체인 鸿姐老火锅">
+<h4><span class="sn">홍지에라오훠궈</span> <span class="cn">鸿姐老火锅</span><span class="srccount">총 한곳 언급</span></h4>
+<p>충칭식 라오훠궈(老火锅) 체인</p>
+<p class="plhint">고덕지도에서 “鸿姐老火锅” 검색</p>
+</article>
+<article class="sight plitem" id="pl-79" data-cat="food" data-src="1" data-reels="0" data-text="라이라이샤오롱 莱莱小笼 샤오롱바오(小笼包) 전문점 莱莱小笼">
+<h4><span class="sn">라이라이샤오롱</span> <span class="cn">莱莱小笼</span><span class="srccount">총 한곳 언급</span></h4>
+<p>샤오롱바오(小笼包) 전문점</p>
+<p class="plhint">고덕지도에서 “莱莱小笼” 검색</p>
+</article>
+<article class="sight plitem" id="pl-80" data-cat="food" data-src="1" data-reels="0" data-text="사계민복 四季民福烤鸭店 베이징덕(烤鸭) 체인 四季民福烤鸭店">
+<h4><span class="sn">사계민복</span> <span class="cn">四季民福烤鸭店</span><span class="srccount">총 한곳 언급</span></h4>
+<p>베이징덕(烤鸭) 체인</p>
+<p class="plhint">고덕지도에서 “四季民福烤鸭店” 검색</p>
+</article>
+<article class="sight plitem" id="pl-81" data-cat="food" data-src="1" data-reels="0" data-text="강변성외 江边城外 카오위(烤鱼, 생선구이) 체인 江边城外">
+<h4><span class="sn">강변성외</span> <span class="cn">江边城外</span><span class="srccount">총 한곳 언급</span></h4>
+<p>카오위(烤鱼, 생선구이) 체인</p>
+<p class="plhint">고덕지도에서 “江边城外” 검색</p>
+</article>
+<article class="sight plitem" id="pl-82" data-cat="food" data-src="1" data-reels="0" data-text="위쿠 鱼酷活鱼烤鱼 카오위(活鱼烤鱼) 체인 鱼酷活鱼烤鱼">
+<h4><span class="sn">위쿠</span> <span class="cn">鱼酷活鱼烤鱼</span><span class="srccount">총 한곳 언급</span></h4>
+<p>카오위(活鱼烤鱼) 체인</p>
+<p class="plhint">고덕지도에서 “鱼酷活鱼烤鱼” 검색</p>
+</article>
+<article class="sight plitem" id="pl-83" data-cat="food" data-src="1" data-reels="0" data-text="bottega피자 bottega 意库 이탈리안 레스토랑 意库">
+<h4><span class="sn">Bottega피자 BOTTEGA</span> <span class="cn">意库</span><span class="srccount">총 한곳 언급</span></h4>
+<p>이탈리안 레스토랑</p>
+<p class="plhint">고덕지도에서 “意库” 검색</p>
+</article>
+<article class="sight plitem" id="pl-84" data-cat="food" data-src="1" data-reels="0" data-text="카오렁미엔 烤冷面 구운 냉면(烤冷面) 길거리 간식. 채팅방 배달 릴스에도 一品烤冷面 언급이 있으나 캡션이 잘려 별도 항목으로 합치지 않음 烤冷面">
+<h4><span class="sn">카오렁미엔</span> <span class="cn">烤冷面</span><span class="srccount">총 한곳 언급</span></h4>
+<p>구운 냉면(烤冷面) 길거리 간식. 채팅방 배달 릴스에도 一品烤冷面 언급이 있으나 캡션이 잘려 별도 항목으로 합치지 않음</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DfzryVnv4Dw">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “烤冷面” 검색</p>
+</article>
+<article class="sight plitem" id="pl-85" data-cat="food" data-src="1" data-reels="0" data-text="딘타이펑 鼎泰丰 대만식 샤오롱바오·딤섬 체인 鼎泰丰">
+<h4><span class="sn">딘타이펑</span> <span class="cn">鼎泰丰</span><span class="srccount">총 한곳 언급</span></h4>
+<p>대만식 샤오롱바오·딤섬 체인</p>
+<p class="plhint">고덕지도에서 “鼎泰丰” 검색</p>
+</article>
+<article class="sight plitem" id="pl-86" data-cat="food" data-src="1" data-reels="0" data-text="가가탕포 佳家汤包 탕바오(汤包) 전문점 佳家汤包">
+<h4><span class="sn">가가탕포</span> <span class="cn">佳家汤包</span><span class="srccount">총 한곳 언급</span></h4>
+<p>탕바오(汤包) 전문점</p>
+<p class="plhint">고덕지도에서 “佳家汤包” 검색</p>
+</article>
+<article class="sight plitem" id="pl-87" data-cat="food" data-src="1" data-reels="0" data-text="난샹만두 南翔馒头店 예원 샤오롱바오 노포. 월요일 예원 상점가에서 南翔馒头店">
+<h4><span class="sn">난샹만두</span> <span class="cn">南翔馒头店</span><span class="srccount">총 한곳 언급</span></h4>
+<p>예원 샤오롱바오 노포. 월요일 예원 상점가에서</p>
+<p class="plhint">고덕지도에서 “南翔馒头店” 검색</p>
+</article>
+<article class="sight plitem" id="pl-88" data-cat="food" data-src="1" data-reels="0" data-text="타오타오쥐 陶陶居 광둥식 딤섬·찻집 陶陶居">
+<h4><span class="sn">타오타오쥐</span> <span class="cn">陶陶居</span><span class="srccount">총 한곳 언급</span></h4>
+<p>광둥식 딤섬·찻집</p>
+<p class="plhint">고덕지도에서 “陶陶居” 검색</p>
+</article>
+<h3 class="spcat">카페·간식 (34곳)</h3>
+<article class="sight plitem" id="pl-89" data-cat="cafe" data-src="2" data-reels="4" data-text="릴리안베이커리 莉莲蛋挞 상하이 에그타르트의 시조새(노션). 버터향 진한 에그타르트(채팅방) 莉莲蛋挞">
+<h4><span class="sn">릴리안베이커리</span> <span class="cn">莉莲蛋挞</span><span class="mcount">릴스 4개</span><span class="srccount">총 두곳 언급</span></h4>
+<p>상하이 에그타르트의 시조새(노션). 버터향 진한 에그타르트(채팅방)</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DfwhcCLTk8-">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “莉莲蛋挞” 검색</p>
+</article>
+<article class="sight plitem" id="pl-90" data-cat="cafe" data-src="2" data-reels="4" data-text="루시허 泸溪河桃酥 버터떡, 씨솔트 크림치즈떡. ⚠️ 노션 표기는 鲁西河(鲁 자). 유명 브랜드 표기는 泸溪河라, 노션 쪽이 오타일 가능성이 높지만 확정은 안 돼요 泸溪河桃酥">
+<h4><span class="sn">루시허</span> <span class="cn">泸溪河桃酥</span><span class="mcount">릴스 4개</span><span class="srccount">총 두곳 언급</span></h4>
+<p>버터떡, 씨솔트 크림치즈떡. ⚠️ 노션 표기는 鲁西河(鲁 자). 유명 브랜드 표기는 泸溪河라, 노션 쪽이 오타일 가능성이 높지만 확정은 안 돼요</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/Dg1xVSpOe7T">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “泸溪河桃酥” 검색</p>
+</article>
+<article class="sight plitem" id="pl-91" data-cat="cafe" data-src="1" data-reels="4" data-text="lunaberri 露娜贝丽 양쯔깐루(망고·자몽·그릭요거트) 露娜贝丽">
+<h4><span class="sn">LUNABERRi</span> <span class="cn">露娜贝丽</span><span class="mcount">릴스 4개</span><span class="srccount">총 한곳 언급</span></h4>
+<p>양쯔깐루(망고·자몽·그릭요거트)</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/Dg1xVSpOe7T">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “露娜贝丽” 검색</p>
+</article>
+<article class="sight plitem" id="pl-92" data-cat="cafe" data-src="2" data-reels="3" data-text="차지/차희 chagee 霸王茶姬 밀크티 체인 霸王茶姬">
+<h4><span class="sn">차지/차희 CHAGEE</span> <span class="cn">霸王茶姬</span><span class="mcount">릴스 3개</span><span class="srccount">총 두곳 언급</span></h4>
+<p>밀크티 체인</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DfwhcCLTk8-">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “霸王茶姬” 검색</p>
+</article>
+<article class="sight plitem" id="pl-93" data-cat="cafe" data-src="2" data-reels="3" data-text="헤이티 heytea 喜茶 밀크티. 채팅방에서는 포도스무디+치즈폼 배달 디저트로도 언급됨 喜茶">
+<h4><span class="sn">헤이티 HEYTEA</span> <span class="cn">喜茶</span><span class="mcount">릴스 3개</span><span class="srccount">총 두곳 언급</span></h4>
+<p>밀크티. 채팅방에서는 포도스무디+치즈폼 배달 디저트로도 언급됨</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DaUXfffzmMJ">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “喜茶” 검색</p>
+</article>
+<article class="sight plitem" id="pl-94" data-cat="cafe" data-src="2" data-reels="3" data-text="13de marzo 곰돌이 카페 ⚠️ 동일 장소 추정, 미확인. 노션에는 ‘곰돌이카페’라는 이름만 있고 중국어 표기가 없어, 채팅방의 곰인형 주는 카페 13de marzo와 합쳤어요. 음료를 시키면 컵에 작은 곰돌이를 붙여 줌. 신천지에도 지점이 있음 13de marzo">
+<h4><span class="sn">13DE MARZO 곰돌이 카페</span><span class="mcount">릴스 3개</span><span class="srccount">총 두곳 언급</span></h4>
+<p>⚠️ <b>동일 장소 추정, 미확인.</b> 노션에는 ‘곰돌이카페’라는 이름만 있고 중국어 표기가 없어, 채팅방의 곰인형 주는 카페 13DE MARZO와 합쳤어요. 음료를 시키면 컵에 작은 곰돌이를 붙여 줌. 신천지에도 지점이 있음</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DfwhcCLTk8-">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “13DE MARZO” 검색</p>
+</article>
+<article class="sight plitem" id="pl-95" data-cat="cafe" data-src="2" data-reels="2" data-text="아폴리 이타베이커리 apoli itabakery 해리포터 테마 베이커리, 우캉맨션 근처. ⚠️ 노션 표기는 apollo apoli itabakery">
+<h4><span class="sn">아폴리 이타베이커리 APOLI ITABAKERY</span><span class="mcount">릴스 2개</span><span class="srccount">총 두곳 언급</span></h4>
+<p>해리포터 테마 베이커리, 우캉맨션 근처. ⚠️ 노션 표기는 APOLLO</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/p/Dglxky8kjjY">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “APOLI ITABAKERY” 검색</p>
+</article>
+<article class="sight plitem" id="pl-96" data-cat="cafe" data-src="2" data-reels="2" data-text="버터풀앤크리멀러스 butterful &amp; creamorous 에그타르트, 가성비. 노션에서는 ‘곰돌이 베이커리’로도 설명됨 butterful &amp; creamorous">
+<h4><span class="sn">버터풀앤크리멀러스 BUTTERFUL &amp; CREAMOROUS</span><span class="mcount">릴스 2개</span><span class="srccount">총 두곳 언급</span></h4>
+<p>에그타르트, 가성비. 노션에서는 ‘곰돌이 베이커리’로도 설명됨</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DZZulK-BuFZ">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “BUTTERFUL &amp; CREAMOROUS” 검색</p>
+</article>
+<article class="sight plitem" id="pl-97" data-cat="cafe" data-src="1" data-reels="2" data-text="the vessel 와이탄 뷰 카페(09:30–18:00) / 바(18:30–01:30). 아치형 창가 자리에서 동방명주. 채팅방 일정 월요일 오후 the vessel">
+<h4><span class="sn">THE VESSEL</span><span class="mcount">릴스 2개</span><span class="srccount">총 한곳 언급</span></h4>
+<p>와이탄 뷰 카페(09:30–18:00) / 바(18:30–01:30). 아치형 창가 자리에서 동방명주. 채팅방 일정 월요일 오후</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/p/DfrepC_k6tj">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “THE VESSEL” 검색</p>
+</article>
+<article class="sight plitem" id="pl-98" data-cat="cafe" data-src="1" data-reels="2" data-text="bao&#x27;s pastry 에그타르트 (신천지 근처) bao&#x27;s pastry">
+<h4><span class="sn">BAO&#x27;S PASTRY</span><span class="mcount">릴스 2개</span><span class="srccount">총 한곳 언급</span></h4>
+<p>에그타르트 (신천지 근처)</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DZZulK-BuFZ">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “BAO&#x27;S PASTRY” 검색</p>
+</article>
+<article class="sight plitem" id="pl-99" data-cat="cafe" data-src="1" data-reels="2" data-text="pushing coffee 강아지 카페 pushing coffee">
+<h4><span class="sn">Pushing Coffee</span><span class="mcount">릴스 2개</span><span class="srccount">총 한곳 언급</span></h4>
+<p>강아지 카페</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DdwNqwny_Tp">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “Pushing Coffee” 검색</p>
+</article>
+<article class="sight plitem" id="pl-100" data-cat="cafe" data-src="1" data-reels="2" data-text="ding xing lu dan bing 定兴路蛋饼 아침 단빙(계란전병), 줄 김 定兴路蛋饼">
+<h4><span class="sn">Ding Xing Lu Dan Bing</span> <span class="cn">定兴路蛋饼</span><span class="mcount">릴스 2개</span><span class="srccount">총 한곳 언급</span></h4>
+<p>아침 단빙(계란전병), 줄 김</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DggNi4puatY">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “定兴路蛋饼” 검색</p>
+</article>
+<article class="sight plitem" id="pl-101" data-cat="cafe" data-src="1" data-reels="2" data-text="chuntian 春天 블루치즈 숙성 밀크티, 말차 누가 크래커 春天">
+<h4><span class="sn">CHUNTIAN</span> <span class="cn">春天</span><span class="mcount">릴스 2개</span><span class="srccount">총 한곳 언급</span></h4>
+<p>블루치즈 숙성 밀크티, 말차 누가 크래커</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DgjJJTcKLN9">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “春天” 검색</p>
+</article>
+<article class="sight plitem" id="pl-102" data-cat="cafe" data-src="1" data-reels="2" data-text="프라다 카페 prada café ⚠️ 참고용으로만 기록. 채팅방 릴스에서 혹평이라 저장 추천에서 제외했어요. 라떼와 레몬케이크 추천이라는 정보도 있었으나, 릴스 평가가 안 좋아서 굳이 안 가도 됨 prada café">
+<h4><span class="sn">프라다 카페 Prada Café</span><span class="mcount">릴스 2개</span><span class="srccount">총 한곳 언급</span></h4>
+<p>⚠️ <b>참고용으로만 기록. 채팅방 릴스에서 혹평이라 저장 추천에서 제외했어요.</b> 라떼와 레몬케이크 추천이라는 정보도 있었으나, 릴스 평가가 안 좋아서 굳이 안 가도 됨</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DgfEhmkTIN2">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “Prada Café” 검색</p>
+</article>
+<article class="sight plitem" id="pl-103" data-cat="cafe" data-src="2" data-reels="0" data-text="폴럭스 pollux / polux by paul pairet 프렌치 비스트로, 프렌치토스트 브런치, 테라스. ⚠️ 노션 표기는 pollux polux">
+<h4><span class="sn">폴럭스 POLLUX / Polux by Paul Pairet</span><span class="srccount">총 두곳 언급</span></h4>
+<p>프렌치 비스트로, 프렌치토스트 브런치, 테라스. ⚠️ 노션 표기는 POLLUX</p>
+<p class="plhint">고덕지도에서 “Polux” 검색</p>
+</article>
+<article class="sight plitem" id="pl-104" data-cat="cafe" data-src="2" data-reels="0" data-text="야인선생 野人先生 yeah gelato 쌀 젤라또, 피스타치오 추천. 밤 9시 이후 1+1(게시물 기준). 체인이라 지점 선택 필요 野人先生">
+<h4><span class="sn">야인선생</span> <span class="cn">野人先生 YEAH GELATO</span><span class="srccount">총 두곳 언급</span></h4>
+<p>쌀 젤라또, 피스타치오 추천. 밤 9시 이후 1+1(게시물 기준). 체인이라 지점 선택 필요</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DaXp5PmpRIP">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “野人先生” 검색</p>
+</article>
+<article class="sight plitem" id="pl-105" data-cat="cafe" data-src="1" data-reels="0" data-text="t12 lab 아이스라떼, 스콘. 고덕지도 2026 그랜드 챔피언 카페, 중국 커피 top 100 t12 lab">
+<h4><span class="sn">T12 Lab</span><span class="srccount">총 한곳 언급</span></h4>
+<p>아이스라떼, 스콘. 고덕지도 2026 그랜드 챔피언 카페, 중국 커피 TOP 100</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/p/DfedHi4lIwM">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “T12 Lab” 검색</p>
+</article>
+<article class="sight plitem" id="pl-106" data-cat="cafe" data-src="1" data-reels="0" data-text="대상 샌드위치 大象三明治 elephant3 망고산도 大象三明治">
+<h4><span class="sn">대상 샌드위치</span> <span class="cn">大象三明治 elephant3</span><span class="srccount">총 한곳 언급</span></h4>
+<p>망고산도</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/Dfs8b4GROYt">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “大象三明治” 검색</p>
+</article>
+<article class="sight plitem" id="pl-107" data-cat="cafe" data-src="1" data-reels="0" data-text="honky tonk coffee tiger bomb 시그니처 커피. 융캉루 쪽 honky tonk coffee">
+<h4><span class="sn">Honky Tonk Coffee</span><span class="srccount">총 한곳 언급</span></h4>
+<p>Tiger Bomb 시그니처 커피. 융캉루 쪽</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DY4Kmj6RQtX">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “Honky Tonk Coffee” 검색</p>
+</article>
+<article class="sight plitem" id="pl-108" data-cat="cafe" data-src="1" data-reels="0" data-text="o.p.s. cafe 계절 시그니처 커피, 스탠딩 카페 o.p.s. cafe">
+<h4><span class="sn">O.P.S. CAFE</span><span class="srccount">총 한곳 언급</span></h4>
+<p>계절 시그니처 커피, 스탠딩 카페</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DY4Kmj6RQtX">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “O.P.S. CAFE” 검색</p>
+</article>
+<article class="sight plitem" id="pl-109" data-cat="cafe" data-src="1" data-reels="0" data-text="captain george 风味博物馆 월드 커피 챔피언 카페, 아메리카노·라떼·시그니처 3종 세트 captain george">
+<h4><span class="sn">Captain George</span> <span class="cn">风味博物馆</span><span class="srccount">총 한곳 언급</span></h4>
+<p>월드 커피 챔피언 카페, 아메리카노·라떼·시그니처 3종 세트</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DY4Kmj6RQtX">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “Captain George” 검색</p>
+</article>
+<article class="sight plitem" id="pl-110" data-cat="cafe" data-src="1" data-reels="0" data-text="3½ 三又二分之一 스페셜티 커피 3½">
+<h4><span class="sn">3½</span> <span class="cn">三又二分之一</span><span class="srccount">총 한곳 언급</span></h4>
+<p>스페셜티 커피</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DY4Kmj6RQtX">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “3½” 검색</p>
+</article>
+<article class="sight plitem" id="pl-111" data-cat="cafe" data-src="1" data-reels="0" data-text="cubic 3 三立方咖啡 86°c 더티커피, 줄 긴 편. ⚠️ 번지까지는 확정되지 않음 — “三立方咖啡 永康路”로 검색해 지점 선택 三立方咖啡">
+<h4><span class="sn">CUBIC 3</span> <span class="cn">三立方咖啡</span><span class="srccount">총 한곳 언급</span></h4>
+<p>86°C 더티커피, 줄 긴 편. ⚠️ 번지까지는 확정되지 않음 — “三立方咖啡 永康路”로 검색해 지점 선택</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DY4Kmj6RQtX">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “三立方咖啡” 검색</p>
+</article>
+<article class="sight plitem" id="pl-112" data-cat="cafe" data-src="1" data-reels="0" data-text="vitor castro 에그타르트 vitor castro">
+<h4><span class="sn">VITOR CASTRO</span><span class="srccount">총 한곳 언급</span></h4>
+<p>에그타르트</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DfrZDZQIvJy">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “VITOR CASTRO” 검색</p>
+</article>
+<article class="sight plitem" id="pl-113" data-cat="cafe" data-src="1" data-reels="0" data-text="white &amp; solid 白实生奶油工坊 떡케이크, 복숭아케이크 白实生奶油工坊">
+<h4><span class="sn">WHITE &amp; SOLID</span> <span class="cn">白实生奶油工坊</span><span class="srccount">총 한곳 언급</span></h4>
+<p>떡케이크, 복숭아케이크</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DctGUdzzPTo">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “白实生奶油工坊” 검색</p>
+</article>
+<article class="sight plitem" id="pl-114" data-cat="cafe" data-src="1" data-reels="0" data-text="o&#x27;mills 아보카도 수란 샌드위치 브런치 o&#x27;mills">
+<h4><span class="sn">O&#x27;mills</span><span class="srccount">총 한곳 언급</span></h4>
+<p>아보카도 수란 샌드위치 브런치</p>
+<p class="plhint">고덕지도에서 “O&#x27;mills” 검색</p>
+</article>
+<article class="sight plitem" id="pl-115" data-cat="cafe" data-src="1" data-reels="0" data-text="스타벅스 리저브 로스터리 星巴克臻选上海烘焙工坊 스타벅스 프리미엄 로스터리 카페. 세계 최대 규모라는 노션 설명 星巴克臻选上海烘焙工坊">
+<h4><span class="sn">스타벅스 리저브 로스터리</span> <span class="cn">星巴克臻选上海烘焙工坊</span><span class="srccount">총 한곳 언급</span></h4>
+<p>스타벅스 프리미엄 로스터리 카페. 세계 최대 규모라는 노션 설명</p>
+<p class="plhint">고덕지도에서 “星巴克臻选上海烘焙工坊” 검색</p>
+</article>
+<article class="sight plitem" id="pl-116" data-cat="cafe" data-src="1" data-reels="0" data-text="홀리랜드 holiland 베이커리 체인 holiland">
+<h4><span class="sn">홀리랜드 HOLILAND</span><span class="srccount">총 한곳 언급</span></h4>
+<p>베이커리 체인</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DgjmZA3RusJ">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “HOLILAND” 검색</p>
+</article>
+<article class="sight plitem" id="pl-117" data-cat="cafe" data-src="1" data-reels="0" data-text="베이글러스뮤지엄 baker&amp;spice 베이커리·카페 baker&amp;spice">
+<h4><span class="sn">베이글러스뮤지엄 BAKER&amp;SPICE</span><span class="srccount">총 한곳 언급</span></h4>
+<p>베이커리·카페</p>
+<p class="plhint">고덕지도에서 “BAKER&amp;SPICE” 검색</p>
+</article>
+<article class="sight plitem" id="pl-118" data-cat="cafe" data-src="1" data-reels="0" data-text="amam bakery amam 영국식 베이커리. 베이크웰 타르트와 시골 케이크가 대표. amam">
+<h4><span class="sn">Amam bakery AMAM</span><span class="srccount">총 한곳 언급</span></h4>
+<p>영국식 베이커리. 베이크웰 타르트와 시골 케이크가 대표.</p>
+<p class="plhint">고덕지도에서 “AMAM” 검색</p>
+</article>
+<article class="sight plitem" id="pl-119" data-cat="cafe" data-src="1" data-reels="0" data-text="나우 nau 노션 카페 목록에 이름만 있는 카페. 상세 미확인. nau">
+<h4><span class="sn">나우 NAU</span><span class="srccount">총 한곳 언급</span></h4>
+<p>노션 카페 목록에 이름만 있는 카페. 상세 미확인.</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DdRFj6tmT-w">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “NAU” 검색</p>
+</article>
+<article class="sight plitem" id="pl-120" data-cat="cafe" data-src="1" data-reels="0" data-text="모어요거트 moyo 그릭요거트 전문점. moyo">
+<h4><span class="sn">모어요거트 MOYO</span><span class="srccount">총 한곳 언급</span></h4>
+<p>그릭요거트 전문점.</p>
+<p class="plhint">고덕지도에서 “MOYO” 검색</p>
+</article>
+<article class="sight plitem" id="pl-121" data-cat="cafe" data-src="1" data-reels="0" data-text="지엔빙 煎饼 길거리 간식. 특정 가게 이름이 아니라 음식 자체라, 고덕지도에서는 근처 노점/가게를 ‘煎饼’으로 검색하세요. 채팅방의 山东杂粮煎饼(아래 배달 전용)도 같은 음식 煎饼">
+<h4><span class="sn">지엔빙</span> <span class="cn">煎饼</span><span class="srccount">총 한곳 언급</span></h4>
+<p>길거리 간식. 특정 가게 이름이 아니라 음식 자체라, 고덕지도에서는 근처 노점/가게를 ‘煎饼’으로 검색하세요. 채팅방의 山东杂粮煎饼(아래 배달 전용)도 같은 음식</p>
+<p class="plhint">고덕지도에서 “煎饼” 검색</p>
+</article>
+<article class="sight plitem" id="pl-122" data-cat="cafe" data-src="1" data-reels="0" data-text="비첸향 比陈香 노션 카페·간식 목록에 이름만 있는 곳. 상세 미확인. 比陈香">
+<h4><span class="sn">비첸향</span> <span class="cn">比陈香</span><span class="srccount">총 한곳 언급</span></h4>
+<p>노션 카페·간식 목록에 이름만 있는 곳. 상세 미확인.</p>
+<p class="plhint">고덕지도에서 “比陈香” 검색</p>
+</article>
+<h3 class="spcat">쇼핑·패션 (9곳)</h3>
+<article class="sight plitem" id="pl-123" data-cat="shop" data-src="1" data-reels="0" data-text="miu lab 상하이 디자이너 브랜드 + 유럽 빈티지 편집숍. 방문할 때마다 새로운 디자이너 브랜드를 발굴하는 곳. 화–금 12:00–20:00, 토–일 13:00–21:00, 월요일 휴무 miu lab">
+<h4><span class="sn">MIU LAB</span><span class="srccount">총 한곳 언급</span></h4>
+<p>상하이 디자이너 브랜드 + 유럽 빈티지 편집숍. 방문할 때마다 새로운 디자이너 브랜드를 발굴하는 곳. 화–금 12:00–20:00, 토–일 13:00–21:00, 월요일 휴무</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DQ1KnKbEqG2">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “MIU LAB” 검색</p>
+</article>
+<article class="sight plitem" id="pl-124" data-cat="shop" data-src="1" data-reels="0" data-text="shushu/tong 슈슈통 중국 디자이너 여성복 브랜드 매장. 南京西路1225号 锦沧文华广场 2f. ⚠️ 관광지 섹션의 愚园路 행(노션 표기 ‘슈슈통’)과는 다른 곳 — 여기는 브랜드 매장이에요 shushu/tong">
+<h4><span class="sn">SHUSHU/TONG 슈슈통</span><span class="srccount">총 한곳 언급</span></h4>
+<p>중국 디자이너 여성복 브랜드 매장. 南京西路1225号 锦沧文华广场 2F. ⚠️ 관광지 섹션의 愚园路 행(노션 표기 ‘슈슈통’)과는 다른 곳 — 여기는 브랜드 매장이에요</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DYfCUWyxBqK">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “SHUSHU/TONG” 검색</p>
+</article>
+<article class="sight plitem" id="pl-125" data-cat="shop" data-src="1" data-reels="0" data-text="labelhood 蕾虎 (labelhood pillar) 중국 독립 디자이너 편집숍. uma wang, shushu/tong 등 국내 디자이너 브랜드. 富民路184号, 近长乐路 labelhood">
+<h4><span class="sn">Labelhood</span> <span class="cn">蕾虎 (LABELHOOD Pillar)</span><span class="srccount">총 한곳 언급</span></h4>
+<p>중국 독립 디자이너 편집숍. Uma Wang, SHUSHU/TONG 등 국내 디자이너 브랜드. 富民路184号, 近长乐路</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DYfCUWyxBqK">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “LABELHOOD” 검색</p>
+</article>
+<article class="sight plitem" id="pl-126" data-cat="shop" data-src="1" data-reels="0" data-text="renathing 레나띵 90년대 미니멀리즘 여성복. 명품 1/5 가격 가죽 재킷, 선글라스. 위층에 명품 빈티지 + 세컨드 라인도 있음. 四川中路133号 1층(百空间·卜内门洋行) renathing">
+<h4><span class="sn">RENATHING 레나띵</span><span class="srccount">총 한곳 언급</span></h4>
+<p>90년대 미니멀리즘 여성복. 명품 1/5 가격 가죽 재킷, 선글라스. 위층에 명품 빈티지 + 세컨드 라인도 있음. 四川中路133号 1층(百空间·卜内门洋行)</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/Df1zzz5y2lX">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “RENATHING” 검색</p>
+</article>
+<article class="sight plitem" id="pl-127" data-cat="shop" data-src="1" data-reels="0" data-text="jajainthemoment 자린느모먼트 미니멀 여성복·가죽백 브랜드. 10:00–20:00. 포토위드(陕西北路457号)와 같은 건물 11호楼 jajainthemoment">
+<h4><span class="sn">jajainthemoment 자린느모먼트</span><span class="srccount">총 한곳 언급</span></h4>
+<p>미니멀 여성복·가죽백 브랜드. 10:00–20:00. 포토위드(陕西北路457号)와 같은 건물 11호楼</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/Df1zzz5y2lX">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “jajainthemoment” 검색</p>
+</article>
+<article class="sight plitem" id="pl-128" data-cat="shop" data-src="1" data-reels="0" data-text="cosmo retro 코스모 레트로 빈티지 숍. 옷·모자·가방·액세서리·장난감. 버버리 목도리 16만원대. 정안사역 8번 출구·富民路 일대 (정확한 번지 미확인) cosmo retro">
+<h4><span class="sn">COSMO RETRO 코스모 레트로</span><span class="srccount">총 한곳 언급</span></h4>
+<p>빈티지 숍. 옷·모자·가방·액세서리·장난감. 버버리 목도리 16만원대. 정안사역 8번 출구·富民路 일대 (정확한 번지 미확인)</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DXO36ubE2Bc">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “COSMO RETRO” 검색</p>
+</article>
+<article class="sight plitem" id="pl-129" data-cat="shop" data-src="1" data-reels="0" data-text="tagi 소품·라이프스타일 숍. 우캉루·안푸루 일대 (정확한 번지 미확인) [게시물](https://www.instagram.com/p/dxweixuk3kd) tagi">
+<h4><span class="sn">TAGI</span><span class="srccount">총 한곳 언급</span></h4>
+<p>소품·라이프스타일 숍. 우캉루·안푸루 일대 (정확한 번지 미확인) [게시물](https://www.instagram.com/p/DXWEixUk3KD)</p>
+<p class="plhint">고덕지도에서 “TAGI” 검색</p>
+</article>
+<article class="sight plitem" id="pl-130" data-cat="shop" data-src="1" data-reels="0" data-text="창러루·쥐루루 빈티지·편집숍 거리 长乐路·巨鹿路 빈티지숍과 로컬 디자이너 편집숍이 모인 거리. 정안사·巨富长 일대 [게시물](https://www.instagram.com/p/dxweixuk3kd) 长乐路·巨鹿路">
+<h4><span class="sn">창러루·쥐루루 빈티지·편집숍 거리</span> <span class="cn">长乐路·巨鹿路</span><span class="srccount">총 한곳 언급</span></h4>
+<p>빈티지숍과 로컬 디자이너 편집숍이 모인 거리. 정안사·巨富长 일대 [게시물](https://www.instagram.com/p/DXWEixUk3KD)</p>
+<p class="plhint">고덕지도에서 “长乐路·巨鹿路” 검색</p>
+</article>
+<article class="sight plitem" id="pl-131" data-cat="shop" data-src="1" data-reels="0" data-text="헤어클립 숍 (상호 미확인) 계란 모양 패키징의 유니크한 헤어클립 가게. ⚠️ 상호·주소 미확인 — 릴스에서 “가게 이름이 지도에 안 나온다”고 함. 댓글로 위치를 공유하는 방식">
+<h4><span class="sn">헤어클립 숍 (상호 미확인)</span><span class="srccount">총 한곳 언급</span></h4>
+<p>계란 모양 패키징의 유니크한 헤어클립 가게. ⚠️ 상호·주소 미확인 — 릴스에서 “가게 이름이 지도에 안 나온다”고 함. 댓글로 위치를 공유하는 방식</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/Df1zzz5y2lX">릴스 보기</a></div>
+</article>
+<h3 class="spcat">배달 (7곳)</h3>
+<article class="sight plitem" id="pl-132" data-cat="delivery" data-src="1" data-reels="2" data-text="지리우따런 鸡柳大人 닭안심 튀김, 감자튀김 배달 간식 鸡柳大人">
+<h4><span class="sn">지리우따런</span> <span class="cn">鸡柳大人</span><span class="mcount">릴스 2개</span><span class="srccount">총 한곳 언급</span></h4>
+<p>닭안심 튀김, 감자튀김 배달 간식</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DgZAtoHihef">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “鸡柳大人” 검색</p>
+</article>
+<article class="sight plitem" id="pl-133" data-cat="delivery" data-src="1" data-reels="0" data-text="과일 배달 切果now 손질 과일 소량 배달, 하미과 추천 切果">
+<h4><span class="sn">과일 배달</span> <span class="cn">切果NOW</span><span class="srccount">총 한곳 언급</span></h4>
+<p>손질 과일 소량 배달, 하미과 추천</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DgZAtoHihef">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “切果” 검색</p>
+</article>
+<article class="sight plitem" id="pl-134" data-cat="delivery" data-src="1" data-reels="0" data-text="산동잡곡전병 山东杂粮煎饼 지엔빙 배달. 위 카페 섹션의 노션 지엔빙(煎饼)과 같은 음식 山东杂粮煎饼">
+<h4><span class="sn">산동잡곡전병</span> <span class="cn">山东杂粮煎饼</span><span class="srccount">총 한곳 언급</span></h4>
+<p>지엔빙 배달. 위 카페 섹션의 노션 지엔빙(煎饼)과 같은 음식</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DgZAtoHihef">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “山东杂粮煎饼” 검색</p>
+</article>
+<article class="sight plitem" id="pl-135" data-cat="delivery" data-src="1" data-reels="0" data-text="아청대게 阿强大闸蟹 양청호 털게 배달(푸동). &amp;lt;清蒸&amp;gt;으로 주문 확인. 채팅방 일정 목요일 밤 숙소에서 털게 배달 阿强大闸蟹">
+<h4><span class="sn">아청대게</span> <span class="cn">阿强大闸蟹</span><span class="srccount">총 한곳 언급</span></h4>
+<p>양청호 털게 배달(푸동). &lt;清蒸&gt;으로 주문 확인. 채팅방 일정 목요일 밤 숙소에서 털게 배달</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DfWKlhFR3kp">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “阿强大闸蟹” 검색</p>
+</article>
+<article class="sight plitem" id="pl-136" data-cat="delivery" data-src="1" data-reels="0" data-text="ms.juan 마시멜로우 에그롤 배달 디저트 ms.juan">
+<h4><span class="sn">Ms.Juan</span><span class="srccount">총 한곳 언급</span></h4>
+<p>마시멜로우 에그롤 배달 디저트</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DfuIPnlT-Dz">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “Ms.Juan” 검색</p>
+</article>
+<article class="sight plitem" id="pl-137" data-cat="delivery" data-src="1" data-reels="0" data-text="난징동루 지엔빙 노점 잡곡전병. 곽범·박명수 추천 가게는 고정댓글 참고(릴스 본문에는 없음). 노점이라 고덕지도 핀이 없을 수 있음">
+<h4><span class="sn">난징동루 지엔빙 노점</span><span class="srccount">총 한곳 언급</span></h4>
+<p>잡곡전병. 곽범·박명수 추천 가게는 고정댓글 참고(릴스 본문에는 없음). 노점이라 고덕지도 핀이 없을 수 있음</p>
+</article>
+<article class="sight plitem" id="pl-138" data-cat="delivery" data-src="1" data-reels="0" data-text="쓰징 야시장 모찌 泗泾夜市 과일·치즈 모찌 노점 (송장구 泗泾). 노점이라 고덕지도 핀이 없을 수 있음 泗泾夜市">
+<h4><span class="sn">쓰징 야시장 모찌</span> <span class="cn">泗泾夜市</span><span class="srccount">총 한곳 언급</span></h4>
+<p>과일·치즈 모찌 노점 (송장구 泗泾). 노점이라 고덕지도 핀이 없을 수 있음</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.instagram.com/reel/DaIQBNMJlXB">릴스 보기</a></div>
+<p class="plhint">고덕지도에서 “泗泾夜市” 검색</p>
+</article>
+<h3 class="spcat">바 (6곳)</h3>
+<article class="sight plitem" id="pl-139" data-cat="bar" data-src="1" data-reels="0" data-text="fever 붉은 조명, 오리엔탈 콘셉트">
+<h4><span class="sn">Fever</span><span class="srccount">총 한곳 언급</span></h4>
+<p>붉은 조명, 오리엔탈 콘셉트</p>
+</article>
+<article class="sight plitem" id="pl-140" data-cat="bar" data-src="1" data-reels="0" data-text="bar leone 아시아 top 50 바, 햄 치즈케이크">
+<h4><span class="sn">Bar Leone</span><span class="srccount">총 한곳 언급</span></h4>
+<p>아시아 Top 50 바, 햄 치즈케이크</p>
+</article>
+<article class="sight plitem" id="pl-141" data-cat="bar" data-src="1" data-reels="0" data-text="carter (joker joker) 런던 기차표 테마, 디저트 같은 칵테일">
+<h4><span class="sn">Carter (Joker Joker)</span><span class="srccount">총 한곳 언급</span></h4>
+<p>런던 기차표 테마, 디저트 같은 칵테일</p>
+</article>
+<article class="sight plitem" id="pl-142" data-cat="bar" data-src="1" data-reels="0" data-text="kaisha 라틴 콘셉트, 사전 예약 필요">
+<h4><span class="sn">Kaisha</span><span class="srccount">총 한곳 언급</span></h4>
+<p>라틴 콘셉트, 사전 예약 필요</p>
+</article>
+<article class="sight plitem" id="pl-143" data-cat="bar" data-src="1" data-reels="0" data-text="notes lab 과학실 테마 바">
+<h4><span class="sn">Notes Lab</span><span class="srccount">총 한곳 언급</span></h4>
+<p>과학실 테마 바</p>
+</article>
+<article class="sight plitem" id="pl-144" data-cat="bar" data-src="1" data-reels="0" data-text="darlin 쓰후이리 안, 차 베이스 칵테일">
+<h4><span class="sn">Darlin</span><span class="srccount">총 한곳 언급</span></h4>
+<p>쓰후이리 안, 차 베이스 칵테일</p>
+</article>
+</div>
+</section>
+
+  
   <section id="hotels">
     <h2>숙소 후보 6곳 비교</h2>
     <p class="verdict"><b>결론:</b> 새 우선순위(이동 편의성, 가격, 방, 뷰 순)로 보면 베이스플러스가 1순위예요. 이동이 가장 편한 건 JI 호텔이지만 방 문제가 커서 대안이고, 지금 예약한 차이나 하버 뷰는 뷰는 좋지만 가장 비싸요.</p>
@@ -1077,7 +1890,7 @@ details.morer summary{cursor:pointer;font-size:13px;color:var(--muted);margin-to
   var sl=document.getElementById("sightList");
   places.filter(function(p){return p.type==="sight"&&p.id!=="disney";}).forEach(function(p){makeCard(p,sl);});
   var spl=document.getElementById("spotList");
-  var CATMAP={vessel:"cafe",cafes:"cafe",xmas:"see",kgov:"see",wolf:"food",jianbing:"food",gelato:"snack",kinglomo:"snack"};
+  var CATMAP={vessel:"cafe",cafes:"cafe",xmas:"see",kgov:"see",wolf:"food",jianbing:"food",gelato:"snack",kinglomo:"snack",photowith:"see",yuyuanlu:"cafe",borjane:"shop",wukanglu:"cafe",nanjingxi:"shop"};
   var CATS=[["food","맛집"],["cafe","카페, 바"],["see","볼거리, 행사"],["snack","간식"]];
   CATS.forEach(function(c){
     var list=places.filter(function(p){return p.type==="spot"&&(p.cat||CATMAP[p.id]||"see")===c[0];});
@@ -1086,54 +1899,29 @@ details.morer summary{cursor:pointer;font-size:13px;color:var(--muted);margin-to
     list.forEach(function(p){makeCard(p,spl);});
   });
 
-  // alternatives (구글 지도 후기 기준, 일정 밖 대안)
+  places.push({"id":"tianqianshu","type":"sight","name":"천안천수","cn":"天安千树 · 莫干山路600号","lat":31.2438,"lon":121.437,"dir":"l","dist":"약 4.5km","q":"天安千树 上海","desc":"건물 외벽에 나무와 식물이 심긴 독특한 건축물 단지예요. 쑤저우허 변에 있어요.","tip":"45분~1시간 정도 둘러보면 돼요. 12:10 미팅에 늦지 않게 11:00 전에는 출발하세요. 대안: 상하이 박물관(인민광장, 무료예약, 화요일 개관)."},{"id":"photowith","type":"spot","cat":"see","name":"포토위드 何东旧居店","short":"포토위드","cn":"PHOTOWITH自助照相馆(何东旧居店) · 陕西北路457号 3층","lat":31.2286,"lon":121.447,"dir":"l","dist":"약 4.5km","q":"PHOTOWITH 上海 陕西北路","desc":"15분 무제한 셀프 촬영, 원본은 전부 위챗으로 받고 직접 보정한 4장을 인화해 줘요.","tip":"그린룸 239~379위안(3인 기준), 다른 부스 199~299위안. 11:00~19:00, 위챗 photowith15로 미리 예약하면 안전해요. 초록 배경엔 흰 상의를 추천해요."},{"id":"yuyuanlu","type":"spot","cat":"cafe","name":"愚园路 카페 거리","short":"위위안루","cn":"愚园路","lat":31.2275,"lon":121.444,"dir":"l","dist":"약 4.8km","q":"上海 愚园路 咖啡","desc":"카페·편집숍이 모인 가로수길이에요. 포토위드 바로 서쪽이라 촬영 끝나고 산책하기 좋아요.","tip":"노션에선 '슈슈통'으로 적혀 있었는데, 중국어 이름은 愚园路예요."},{"id":"borjane","type":"spot","cat":"shop","name":"BORJANE 헤어 액세서리숍","short":"BORJANE","cn":"BORJANE 剥茧 · 陕西北路457号","lat":31.2286,"lon":121.447,"dir":"l","dist":"약 4.5km","q":"BORJANE 剥茧 上海","desc":"큰 집게핀으로 유명한 헤어 액세서리숍이에요. 포토위드와 같은 건물(陕西北路457号)이라 들르기 좋아요.","tip":"고덕지도에서 '剥茧'으로 검색하세요."},{"id":"wukanglu","type":"spot","cat":"cafe","name":"우캉루·안푸루 카페 거리","short":"우캉루·안푸루","cn":"武康路 · 安福路","lat":31.2058,"lon":121.4395,"dir":"b","dist":"약 6.7km","q":"上海 武康路 安福路","desc":"우캉맨션 앞 가로수길이에요. 우캉루는 우캉맨션 앞 가로수길, 안푸루는 옛 프랑스 조계 카페·편집숍 거리예요(13DE MARZO, TAGI 근처)."},{"id":"nanjingxi","type":"spot","cat":"shop","name":"난징시루·신세계성 옷 쇼핑","short":"난징시루","cn":"南京西路 · 新世界城 (南京西路2-68号)","lat":31.231,"lon":121.475,"dir":"b","dist":"약 2km","q":"上海 南京西路 新世界城","desc":"신세계성(新世界城, 南京西路2-68号)이 있는 난징시루 구간이에요. 고급 백화점과 쇼핑 거리(플라자66, 중신타이푸광장)가 이어져서 옷 쇼핑하기 좋아요.","tip":"화요일 우전 투어 미팅 장소(南京西路2-68号, 신세계성 맞은편)가 이 거리라 미리 봐 두면 좋아요. 근처 대안: 장원(张园) — 석고문 건축을 복원한 정원·문화 공간."});
+
+  // alternatives — 144곳 장소 리스트에 있는 곳의 다른 지점/인근 대안만 남겼어요
   [
-    {id:"volcan",cat:"cafe",name:"카페 델 볼칸",cn:"Café del Volcán (永康路80号)",lat:31.210922,lon:121.457847,q:"Café del Volcán 永康路",desc:"융캉루의 작은 스페셜티 카페. 원두를 골라 핸드드립으로 내려 줘요. 08:00~20:00(주말 10시부터), 가게 안에 화장실은 없어요."},
-    {id:"idwt",cat:"cafe",name:"인 도우 위 트러스트",cn:"In Dough We Trust (永康路)",lat:31.210635,lon:121.457497,q:"In Dough We Trust 上海 永康路",desc:"빈티지 꽃무늬 찻잔과 노란 조명이 예쁜 베이커리 카페. 좌석 안내가 불친절했다는 후기도 있어요."},
     {id:"ops",cat:"cafe",name:"O.P.S. 카페",cn:"O.P.S. CAFE (太原路177号)",lat:31.20561,lon:121.45535,q:"O.P.S. CAFE 太原路",desc:"계절마다 바뀌는 코스형 커피 음료만 파는 곳. 앉을 자리 없이 서서 마셔요. 평일 대기는 10분 안팎."},
-    {id:"metalhands",cat:"cafe",name:"메탈 핸즈",cn:"铁手咖啡 Metal Hands",lat:31.21787,lon:121.46501,q:"铁手咖啡 Metal Hands 上海",desc:"피스타치오 더티 라테로 유명한 상하이 카페 브랜드. 자리가 좁고 맛 평가는 갈려요."},
     {id:"zhuang2",cat:"food",name:"장씨룽싱 저장중루점",cn:"庄氏隆兴 (浙江中路441号)",lat:31.2387176,lon:121.4733618,q:"庄氏隆兴 浙江中路",desc:"난징동루 쪽 장씨룽싱 지점. 게알 국수와 바삭한 돈가스가 인기고, 저녁엔 줄이 길어요."},
     {id:"shmuseum",cat:"see",name:"상하이 박물관",cn:"上海博物馆 (人民大道201号)",lat:31.2283307,lon:121.4755278,q:"上海博物馆 人民广场",desc:"인민광장의 대형 박물관. 09:00~17:00이고, 일부 전시실이 닫혀 있었다는 후기가 있어 방문 전 확인이 필요해요."},
     {id:"henjiu2",cat:"food",name:"헌지우이치엔 다푸루점",cn:"很久以前羊肉串 (大浦路403号 2楼)",lat:31.19847,lon:121.47245,q:"很久以前羊肉串 大浦路",desc:"퇄즈팡 근처 양꼬치 지점. 평일 17시 오픈 10분 전에 가서 5분만 기다렸다는 후기가 있어요."},
-    {id:"xibo",cat:"food",name:"시보 (신장 요리)",cn:"西部 Xibo (常熟路83号)",lat:31.2172086,lon:121.4478702,q:"Xibo 新疆菜 常熟路",desc:"신장 출신 사장님이 하는 분위기 좋은 신장 요리집. 양꼬치, 양갈비, 고기 파이가 인기예요. 점심 12:00~14:30, 저녁 18:00~23:00."},
-    {id:"sapar",cat:"food",name:"사파르 위구르 식당",cn:"Sapar Uygur Restaurant (愚园支路20号)",lat:31.222777,lon:121.442472,q:"Sapar 维吾尔餐厅 上海",desc:"징안사 근처 위구르 식당. 양꼬치와 양 콩팥 꼬치 평이 좋고 가격도 괜찮아요. 10:30~22:00."},
     {id:"haidilao2",cat:"food",name:"하이디라오 와이탄점",cn:"海底捞 外滩店 (南京东路123号)",lat:31.238302,lon:121.48748,q:"海底捞 外滩店",desc:"와이탄 바로 옆 훠궈 지점. 줄은 길지만 새벽에도 영업해서 야경 보고 늦게 가도 돼요."},
-    {id:"rockbund",cat:"see",name:"록번드 미술관",cn:"外滩美术馆 (虎丘路20号)",lat:31.241019,lon:121.487519,q:"上海 外滩美术馆 外滩源",desc:"와이탄위안 골목의 작은 미술관. 월요일 휴관이고, 주변 붉은 벽돌 거리가 사진 명소예요."}
   ].forEach(function(a){a.type="alt";a.nopin=true;places.push(a);});
 
   // plan
   var DAYS=[
-    {d:"월",dt:"12/14",title:"오전 도착, 와이탄 첫날",note:"두 명 다 김해 08:35 출발, 09:40 푸둥공항(T1)에 내려요. 같이 숙소로 가요. 체크인이 12시부터라 만나서 바로 체크인할 수 있어요. 크리스마스 마켓은 월, 화 휴무라 수요일에 가요.",stops:[
-      {t:"09:40",label:"푸둥공항 도착",cn:"上海浦东国际机场 1号航站楼",q:"上海浦东机场 T1",desc:"숙소까지 택시나 디디로 약 50분~1시간이에요. 지하철은 1시간 반 가까이 걸려서 짐이 있으면 택시를 추천해요. 입국신고서를 미리 써 두면 입국심사가 빨라요."},
-      {id:"mine",t:"12시쯤",label:"숙소 체크인",legMode:"taxi",legText:"푸둥공항에서 숙소로: 택시나 디디로 50분~1시간"},
-      {id:"zhuang",t:"점심",note:"곽범이 추천한 게살국수 집. 털게 국수·밥"},
-      {id:"vessel",t:"오후",note:"창가 자리에서 커피, 카페는 18시까지"},
-      {id:"mine",t:"늦은 오후",label:"숙소에서 잠깐 휴식"},
-      {id:"nanjing",t:"해 질 녘",label:"난징동루 걸어서 인민광장 쪽으로",note:"네온이 켜지는 시간이에요",legMode:"walk",legText:"숙소에서 와이바이두교를 건너 난징동루 입구까지 도보 약 15분, 거리를 따라 서쪽으로 약 1.2km 걸어요"},
-      {t:"저녁",label:"훠궈 저녁, 두 곳 중 선택 (좌정우원·주광옥)",cn:"左庭右院 (南京西路2-88号) · 朱光玉 (福州路555-1号)",q:"左庭右院 南京西路",desc:"당일 줄 보고 한 곳으로 골라요. 옵션 A — 좌정우원 左庭右院鲜牛肉火锅(신세계성점, 南京西路2-88号新世界城9层): 당일 도축 소고기 훠궈, 새우완자, 버터마라·토마토탕. 채팅방 릴스에서 3개 영상 추천. 옵션 B — 주광옥 朱光玉火锅馆(인민광장점, 福州路555-1号): 토마토탕 추천, 고기와 야채를 많이 시켜도 비싸지 않았다는 릴스 후기. 백업: 두 곳 다 너무 붐비면 하이디라오 제일백화점점(海底捞, 南京东路830号 第一百货5楼, 11:00~22:30)으로 가요. 양꼬치 원격 줄서기 — 월요일 아침에 걸어두기: 헌지우이치엔(제일백화점점)은 위챗 미니프로그램 ‘很久以前羊肉串’에서 线上取号 → 지점(第一百货店) 선택 → 인원수 선택. 시간 지정 예약은 안 돼요. 푸둥 도착(09:40)하자마자 바로 걸어두세요. 17~18시 10~20분, 19~21시 60~120분, 21시 이후 20~40분. 대안: 818점, 다푸루점(톈쯔팡 근처), 윈난난루 신장 양꼬치 노점(한 꼬치 5~6위안)."},
-      {id:"bund",t:"밤",note:"난징동루를 따라 걸어오거나 택시로 와이탄까지. 야경 대안: 숙소 옆 Condé 테라스 바(리젠트 호텔 2층, 예약 추천)"},
-      {t:"밤",label:"북와이탄 강변 산책, 와이바이두교",cn:"北外滩滨江, 外白渡桥",lat:31.2437,lon:121.4930,q:"上海 北外滩 外白渡桥 夜景",desc:"숙소 앞 강변을 따라 걷다가 1900년대 초 철제 다리인 와이바이두교를 건너요. 낮에 보는 동방명주는 북와이탄 공원이 예쁘다는 추천도 있어요. 난징동루에서 와이탄으로 가는 길은 사람에 치이지만, 북와이탄은 한적한 숨은 명당이라는 댓글이 많아요. 다리를 건너면 바로 숙소예요."}]},
-    {d:"화",dt:"12/15",title:"오전 예원 + 우전 수향마을 투어",note:"예원 정원은 월요일 휴무라 화요일 오전에 넣었어요. 12:10 인민광장 미팅으로 우전 투어에 합류해요. 우전은 상하이에서 서쪽으로 약 130km 떨어져 있어 이날은 시내 지도를 표시하지 않아요.",stops:[
-      {id:"jianbing",t:"아침",label:"지엔빙 (숙소 근처 노점)",lat:31.2446,lon:121.4916,note:"유명 가게는 훙커우에 있지만 숙소, 난징동루 주변 노점도 많아요"},
-      {id:"yu",t:"오전 09:00–11:00",note:"남상만두점 샤오롱바오, 치파오 체험도 여기서. 미니소 근처에 대왕 과일모찌도 있대요"},
-      {t:"12:10",label:"우전 수향마을 투어 미팅",cn:"人民广场站 7号口 (南京西路2-68号, 新世界城)",q:"上海 人民广场站 7号口",desc:"12:30 출발. 인민광장역 7번 출구, 신세계성 맞은편 시티투어 버스 뒤쪽에서 만나요. 우전까지 버스 약 120분. 동책 관광 약 90분 + 운하유람선, 서책 자유시간 약 180분. 저녁식사는 투어에 포함돼 있지 않아요. 간식을 챙기세요. 19:30~20:00 출발, 상하이 도착 약 22:00, 해산. 투어 쿠폰가 28,310원."}]},
-    {d:"수",dt:"12/16",title:"옛 프랑스 조계·푸둥 일몰·크리스마스 마켓",note:"서쪽에서 동쪽으로 한 방향으로 이동해요. 오후엔 푸둥 타워에서 일몰을 보고, 화이하이·신러루 쇼핑을 한 뒤 밤에 숙소 근처 마켓으로 돌아와요. 늦어지면 톈쯔팡을 먼저 빼세요.",stops:[
-      {id:"wukang",t:"오전",note:"아침에 택시로 바로 출발"},
-      {id:"fanlou",t:"점심",note:"우캉맨션에서 약 1km. 대안: 라오지스(홍소육, 파기름면, IAPM 3층)"},
-      {id:"cafes",t:"오후",note:"산시난루역 7번 출구"},
-      {id:"tzf",t:"오후"},
-      {id:"kgov",t:"오후",note:"관람 시간 확인, 입장료 20위안"},
-      {id:"tower",t:"16:30",note:"푸둥 타워 일몰, 미리 예매. 일몰 약 16:50"},
-      {t:"18:30",label:"화이하이·신러루 쇼핑",cn:"淮海中路 / 新乐路",q:"上海 淮海中路 TX淮海",desc:"ENG·LSOUL(TX화이하이, 淮海中路523号), 빅토리아시크릿 화이하이 플래그십(淮海中路728号), 스위트칠링(新乐路80号 2층)·베이스먼트FG(新乐路82号), MASONPRINCE(淮海中路528号). 지도에 핀이 없어요."},
-      {id:"xtd",t:"저녁",note:"가볍게 지나가기. 곰돌이 컵 카페 13DE MARZO도 신천지에 있어요. 근처: POLUX, COYA, LE LABO, 더 페닌슐라 카페"},
-      {id:"xmas",t:"밤 8시쯤",note:"12/16 예약, 22시까지. 끝나면 걸어서 숙소로"}]},
+    {"d":"월","dt":"12/14","title":"오전 도착, 와이탄 첫날","note":"두 명 모두 09:40 푸둥공항(T1)에 내려요. 같은 비행편이라 함께 숙소로 가요. 체크인이 12시부터라 도착 후 바로 체크인할 수 있어요. 예원 정원은 월요일 휴무라 내부는 못 봐요, 상점가와 남상만두점 위주로 가요. 천안천수는 화요일 오전에 가요. 크리스마스 마켓은 월, 화 휴무라 수요일에 가요.","stops":[{"t":"09:40","label":"푸둥공항 도착","cn":"上海浦东国际机场 1号航站楼","q":"上海浦东机场 T1","desc":"숙소까지 택시나 디디로 약 50분~1시간이에요. 지하철은 1시간 반 가까이 걸려서 짐이 있으면 택시를 추천해요. 입국신고서를 미리 써 두면 입국심사가 빨라요."},{"id":"mine","t":"12시쯤","label":"숙소 체크인","legMode":"taxi","legText":"푸둥공항에서 숙소로: 택시나 디디로 50분~1시간","alts":[{"n":"이백게 李百蟹","c":"맛집, 근처","d":"게살국수 2인 세트 258위안, 게살비빔밥","pl":"pl-57"},{"n":"대호춘 大壶春","c":"맛집, 근처","d":"상하이식 생전바오 전문점. 생전바오, 미쉐린 빕 구르망","pl":"pl-60"},{"n":"그랜드마더 上海姥姥家常饭馆(九江路新店)","c":"맛집, 근처","d":"곽범이 간 홍소육 집. 매일 11:00–21:30. 26년 4월 중순 九江路 2층으로 이사. 추천 홍소육, 마파두부, 볶음밥","pl":"pl-75"},{"n":"2원페리 轮渡","c":"볼거리, 근처","d":"황푸강을 건너는 2위안 여객선. 동방명주 건너편","pl":"pl-22"}]},{"id":"yu","t":"오후 12:30","label":"예원 상점가 + 남상만두점","legMode":"taxi","legText":"숙소에서 예원 상점가로: 약 2km, 택시(디디) 약 10분","note":"정원은 월요일 휴무라 내부는 못 봐요, 상점가만","desc":"명나라 시대 전통 정원과 상점가예요. 정원은 월요일 휴무라 내부는 못 봐요, 상점가만 둘러봐요. 남상만두점(南翔馒头店) 샤오롱바오가 유명하고, 치파오 체험도 여기서 할 수 있어요. 미니소 근처에 대왕 과일모찌도 있대요.","alts":[{"n":"이백게 李百蟹","c":"맛집, 근처","d":"게살국수 2인 세트 258위안, 게살비빔밥","pl":"pl-57"},{"n":"대호춘 大壶春","c":"맛집, 근처","d":"상하이식 생전바오 전문점. 생전바오, 미쉐린 빕 구르망","pl":"pl-60"},{"n":"그랜드마더 上海姥姥家常饭馆(九江路新店)","c":"맛집, 근처","d":"곽범이 간 홍소육 집. 매일 11:00–21:30. 26년 4월 중순 九江路 2층으로 이사. 추천 홍소육, 마파두부, 볶음밥","pl":"pl-75"},{"n":"RENATHING 레나띵","c":"쇼핑, 근처","d":"90년대 미니멀리즘 여성복. 명품 1/5 가격 가죽 재킷, 선글라스. 위층에 명품 빈티지 + 세컨드 라인도 있음","pl":"pl-126"}]},{"id":"zhuang","t":"점심","note":"곽범이 추천한 게살국수 집. 털게 국수·밥","alts":[{"n":"이백게 李百蟹","c":"맛집, 근처","d":"게살국수 2인 세트 258위안, 게살비빔밥","pl":"pl-57"},{"n":"소양생전 小杨生煎","c":"맛집, 근처","d":"생전만두 체인. 새우 생젠 추천","pl":"pl-62"},{"n":"대호춘 大壶春","c":"맛집, 근처","d":"상하이식 생전바오 전문점. 생전바오, 미쉐린 빕 구르망","pl":"pl-60"},{"n":"그랜드마더 上海姥姥家常饭馆(九江路新店)","c":"맛집, 근처","d":"곽범이 간 홍소육 집. 매일 11:00–21:30. 26년 4월 중순 九江路 2층으로 이사. 추천 홍소육, 마파두부, 볶음밥","pl":"pl-75"},{"n":"가가탕포 佳家汤包","c":"맛집, 근처","d":"탕바오(汤包) 전문점","pl":"pl-86"}]},{"id":"vessel","t":"오후","note":"창가 자리에서 커피, 카페는 18시까지","alts":[{"n":"이백게 李百蟹","c":"맛집, 200m","d":"게살국수 2인 세트 258위안, 게살비빔밥","pl":"pl-57"},{"n":"소양생전 小杨生煎","c":"맛집, 600m","d":"생전만두 체인. 새우 생젠 추천","pl":"pl-62"},{"n":"대호춘 大壶春","c":"맛집, 근처","d":"상하이식 생전바오 전문점. 생전바오, 미쉐린 빕 구르망","pl":"pl-60"},{"n":"그랜드마더 上海姥姥家常饭馆(九江路新店)","c":"맛집, 근처","d":"곽범이 간 홍소육 집. 매일 11:00–21:30. 26년 4월 중순 九江路 2층으로 이사. 추천 홍소육, 마파두부, 볶음밥","pl":"pl-75"}]},{"id":"nanjing","t":"해 질 녘","label":"난징동루 옷 쇼핑","note":"네온이 켜지는 시간이에요","desc":"인민광장에서 와이탄까지 약 1.2km 이어지는 보행자 쇼핑 거리. 네온이 켜지는 저녁에 걷다가 와이탄으로 넘어가는 게 정석이에요. 오늘은 이 구간을 옷 쇼핑 시간으로 잡아요. 미니소랜드와 플래그십 스토어들을 천천히 구경해요. TX 화이하이·신러루 쇼핑은 수요일에 따로 있으니 오늘은 여기까지만 봐요.","alts":[{"n":"가가탕포 佳家汤包","c":"맛집, 400m","d":"탕바오(汤包) 전문점","pl":"pl-86"},{"n":"소양생전 小杨生煎","c":"맛집, 1000m","d":"생전만두 체인. 새우 생젠 추천","pl":"pl-62"},{"n":"대호춘 大壶春","c":"맛집, 근처","d":"상하이식 생전바오 전문점. 생전바오, 미쉐린 빕 구르망","pl":"pl-60"},{"n":"그랜드마더 上海姥姥家常饭馆(九江路新店)","c":"맛집, 근처","d":"곽범이 간 홍소육 집. 매일 11:00–21:30. 26년 4월 중순 九江路 2층으로 이사. 추천 홍소육, 마파두부, 볶음밥","pl":"pl-75"},{"n":"홍쿠이지아 红盔甲·小龙虾","c":"맛집, 근처","d":"마늘 룽샤 ¥198, XO 볶음밥, 면 추가 필수. 노션 표기는 盔甲·小龙虾(마라롱샤)","pl":"pl-53"}]},{"id":"nanjingxi","t":"저녁 전","note":"화요일 우전 미팅 장소(南京西路2-68号)도 이 거리예요","alts":[{"n":"경운화 京云华","c":"맛집, 근처","d":"베이징덕 2인세트(오리+계란볶음밥+마파두부+홍소육) 5만원대. 노션 표기는 京云华烤鸭·点心","pl":"pl-55"},{"n":"릴리안베이커리 莉莲蛋挞","c":"카페·간식, 근처","d":"상하이 에그타르트의 시조새(노션). 버터향 진한 에그타르트(채팅방)","pl":"pl-89"},{"n":"SHUSHU/TONG 슈슈통","c":"쇼핑, 근처","d":"중국 디자이너 여성복 브랜드 매장. 南京西路1225号 锦沧文华广场 2F","pl":"pl-124"},{"n":"스타벅스 리저브 로스터리 星巴克臻选上海烘焙工坊","c":"카페·간식, 근처","d":"스타벅스 프리미엄 로스터리 카페. 세계 최대 규모라는 노션 설명","pl":"pl-115"}]},{"t":"저녁","label":"훠궈 저녁, 두 곳 중 선택 (좌정우원·주광옥)","cn":"左庭右院 (南京西路2-88号) · 朱光玉 (福州路555-1号)","q":"左庭右院 南京西路","legMode":"walk","legText":"좌정우원(신세계성 9층)이면 같은 건물, 주광옥이면 도보 약 7분","desc":"당일 줄 보고 한 곳으로 골라요. 옵션 A — 좌정우원 左庭右院鲜牛肉火锅(신세계성점, 南京西路2-88号新世界城9层): 당일 도축 소고기 훠궈, 새우완자, 버터마라·토마토탕. 채팅방 릴스에서 3개 영상 추천. 옵션 B — 주광옥 朱光玉火锅馆(인민광장점, 福州路555-1号): 토마토탕 추천, 고기와 야채를 많이 시켜도 비싸지 않았다는 릴스 후기. 백업: 두 곳 다 너무 붐비면 하이디라오 제일백화점점(海底捞, 南京东路830号 第一百货5楼, 11:00~22:30)으로 가요. 양꼬치 원격 줄서기 — 월요일 아침에 걸어두기: 헌지우이치엔(제일백화점점)은 위챗 미니프로그램 ‘很久以前羊肉串’에서 线上取号 → 지점(第一百货店) 선택 → 인원수 선택. 시간 지정 예약은 안 돼요. 푸둥 도착(09:40)하자마자 바로 걸어두세요. 17~18시 10~20분, 19~21시 60~120분, 21시 이후 20~40분. 대안: 818점, 다푸루점(톈쯔팡 근처), 윈난난루 신장 양꼬치 노점(한 꼬치 5~6위안).","alts":[{"n":"가가탕포 佳家汤包","c":"맛집, 400m","d":"탕바오(汤包) 전문점","pl":"pl-86"},{"n":"소양생전 小杨生煎","c":"맛집, 900m","d":"생전만두 체인. 새우 생젠 추천","pl":"pl-62"},{"n":"대호춘 大壶春","c":"맛집, 근처","d":"상하이식 생전바오 전문점. 생전바오, 미쉐린 빕 구르망","pl":"pl-60"},{"n":"경운화 京云华","c":"맛집, 근처","d":"베이징덕 2인세트(오리+계란볶음밥+마파두부+홍소육) 5만원대. 노션 표기는 京云华烤鸭·点心","pl":"pl-55"}]},{"id":"bund","t":"밤","legMode":"both","legText":"2.1km, 도보 약 28분 또는 택시 약 11분","note":"난징동루를 따라 걸어오거나 택시로 와이탄까지. 야경 대안: 숙소 옆 Condé 테라스 바(리젠트 호텔 2층, 예약 추천)","alts":[{"n":"이백게 李百蟹","c":"맛집, 100m","d":"게살국수 2인 세트 258위안, 게살비빔밥","pl":"pl-57"},{"n":"소양생전 小杨生煎","c":"맛집, 700m","d":"생전만두 체인. 새우 생젠 추천","pl":"pl-62"},{"n":"대호춘 大壶春","c":"맛집, 근처","d":"상하이식 생전바오 전문점. 생전바오, 미쉐린 빕 구르망","pl":"pl-60"},{"n":"그랜드마더 上海姥姥家常饭馆(九江路新店)","c":"맛집, 근처","d":"곽범이 간 홍소육 집. 매일 11:00–21:30. 26년 4월 중순 九江路 2층으로 이사. 추천 홍소육, 마파두부, 볶음밥","pl":"pl-75"}]},{"t":"밤","label":"북와이탄 강변 산책, 와이바이두교","cn":"北外滩滨江, 外白渡桥","lat":31.2437,"lon":121.493,"q":"上海 北外滩 外白渡桥 夜景","desc":"숙소 앞 강변을 따라 걷다가 1900년대 초 철제 다리인 와이바이두교를 건너요. 낮에 보는 동방명주는 북와이탄 공원이 예쁘다는 추천도 있어요. 난징동루에서 와이탄으로 가는 길은 사람에 치이지만, 북와이탄은 한적한 숨은 명당이라는 댓글이 많아요. 다리를 건너면 바로 숙소예요.","alts":[{"n":"이백게 李百蟹","c":"맛집, 400m","d":"게살국수 2인 세트 258위안, 게살비빔밥","pl":"pl-57"},{"n":"2원페리 轮渡","c":"볼거리, 근처","d":"황푸강을 건너는 2위안 여객선. 동방명주 건너편","pl":"pl-22"},{"n":"대호춘 大壶春","c":"맛집, 근처","d":"상하이식 생전바오 전문점. 생전바오, 미쉐린 빕 구르망","pl":"pl-60"},{"n":"그랜드마더 上海姥姥家常饭馆(九江路新店)","c":"맛집, 근처","d":"곽범이 간 홍소육 집. 매일 11:00–21:30. 26년 4월 중순 九江路 2층으로 이사. 추천 홍소육, 마파두부, 볶음밥","pl":"pl-75"}]}]},
+    {"d":"화","dt":"12/15","title":"우전 수향마을 투어","note":"예원은 월요일에 상점가 위주로 갔어요. 화요일 오전엔 천안천수에 들렀다가 12시 10분 인민광장 미팅으로 우전 투어에 합류해요. 우전은 상하이에서 서쪽으로 약 130km 떨어져 있어 이날은 시내 지도를 표시하지 않아요.","stops":[{"id":"jianbing","t":"아침","label":"지엔빙 (숙소 근처 노점)","lat":31.2446,"lon":121.4916,"note":"유명 가게는 훙커우에 있지만 숙소, 난징동루 주변 노점도 많아요","alts":[{"n":"이백게 李百蟹","c":"맛집, 근처","d":"게살국수 2인 세트 258위안, 게살비빔밥","pl":"pl-57"},{"n":"대호춘 大壶春","c":"맛집, 근처","d":"상하이식 생전바오 전문점. 생전바오, 미쉐린 빕 구르망","pl":"pl-60"},{"n":"그랜드마더 上海姥姥家常饭馆(九江路新店)","c":"맛집, 근처","d":"곽범이 간 홍소육 집. 매일 11:00–21:30. 26년 4월 중순 九江路 2층으로 이사. 추천 홍소육, 마파두부, 볶음밥","pl":"pl-75"},{"n":"홍쿠이지아 红盔甲·小龙虾","c":"맛집, 근처","d":"마늘 룽샤 ¥198, XO 볶음밥, 면 추가 필수. 노션 표기는 盔甲·小龙虾(마라롱샤)","pl":"pl-53"},{"n":"2원페리 轮渡","c":"볼거리, 근처","d":"황푸강을 건너는 2위안 여객선. 동방명주 건너편","pl":"pl-22"}]},{"id":"tianqianshu","t":"오전 09:00~10:45","legMode":"taxi","legText":"숙소에서 천안천수까지 택시(디디) 약 25~30분","note":"쑤저우허 변, 건물 외벽에 나무가 심긴 건축물 단지","desc":"건물 외벽에 나무와 식물이 심긴 독특한 건축물 단지예요. 숙소에서 택시(디디) 약 25~30분, 45분~1시간 정도 둘러보면 돼요. 12:10 미팅에 늦지 않게 11:00 전에는 출발하세요. 인민광장까지 택시 약 25분이에요. 대안: 천안천수 대신 상하이 박물관 — 인민광장에 있는 상하이 역사를 보여주는 종합 박물관이에요. 무료지만 예약이 필요해요. 월요일 휴관, 화요일 개관이라 오늘이 가기 딱 좋아요. 미팅 장소(南京西路2-68号)에서 도보 약 10분 거리라 09:30~11:00에 보고 미팅 장소로 가면 돼요.","alts":[{"n":"M50 M50 创意园","c":"볼거리, 근처","d":"갤러리 거리","pl":"pl-31"},{"n":"Ding Xing Lu Dan Bing 定兴路蛋饼","c":"카페·간식, 근처","d":"아침 단빙(계란전병), 줄 김","pl":"pl-100"}]},{"t":"12:10 미팅","label":"우전 투어 미팅 (인민광장)","cn":"人民广场 7号口 · 南京西路2-68号 (新世界城)","lat":31.231,"lon":121.4745,"q":"上海 人民广场站 7号口","legMode":"taxi","legText":"천안천수에서 인민광장까지 택시(디디) 약 25분, 11:00 전에는 출발하세요.","desc":"우전 수향마을 당일 투어 미팅이에요. 12시 10분에 모여 12시 30분에 출발해요. 지각하면 투어에 합류할 수 없어요. 택시로 올 때는 '南京西路2-68号(新世界城)'를 보여주세요. 미팅 장소는 신세계성 맞은편, 시티투어버스 뒤편이에요. 투어 쿠폰가 28,310원.","alts":[{"n":"상하이역사박물관 上海市历史博物馆","c":"볼거리, 근처","d":"상하이 근현대사 박물관 (인민광장 근처)","pl":"pl-46"},{"n":"경운화 京云华","c":"맛집, 근처","d":"베이징덕 2인세트(오리+계란볶음밥+마파두부+홍소육) 5만원대. 노션 표기는 京云华烤鸭·点心","pl":"pl-55"},{"n":"릴리안베이커리 莉莲蛋挞","c":"카페·간식, 근처","d":"상하이 에그타르트의 시조새(노션). 버터향 진한 에그타르트(채팅방)","pl":"pl-89"},{"n":"SHUSHU/TONG 슈슈통","c":"쇼핑, 근처","d":"중국 디자이너 여성복 브랜드 매장. 南京西路1225号 锦沧文华广场 2F","pl":"pl-124"}]},{"t":"오후","label":"우전 동책 관광","cn":"乌镇东栅","q":"乌镇东栅","legMode":"bus","legText":"투어 버스 약 120분, 우전수향마을로 이동해요.","desc":"우전 동책마을을 가이드와 함께 돌아보고 운하유람선을 타요. 목조 건물과 돌다리 골목이 이어지는 수향마을이에요. 버스 안에서 간식을 챙겨두면 좋아요. 동책 관광 뒤 서책으로 이동해 자유시간을 가져요."},{"t":"오후~저녁","label":"우전 서책 자유시간","cn":"乌镇西栅","q":"乌镇西栅","legMode":"walk","legText":"동책에서 서책으로 마을 안에서 이동해요.","desc":"서책마을에서 3시간 정도 자유시간이에요. 해 질 녘부터 켜지는 야경이 가장 예쁜 시간대예요. 집결은 19시 30분~20시 사이예요. 현지 상황이나 계절에 따라 출발 시간이 바뀔 수 있어요. 저녁식사는 투어에 포함돼 있지 않아요. 서책에서 미리 먹어두세요."},{"t":"밤 10시쯤","label":"상하이 복귀·해산","cn":"上海","q":"上海","legMode":"bus","legText":"19시 30분~20시 사이 출발, 약 120분 이동해요.","desc":"집결 뒤 버스로 상하이로 돌아와 해산해요. 밤 10시쯤 도착해요. 돌아오면 바로 숙소로 가서 쉬어요. 다음 날은 수요일 시내 일정이에요."}]},
+    {"d":"수","dt":"12/16","title":"포토위드·옛 프랑스 조계·푸둥 일몰·크리스마스 마켓","note":"아침에 숙소에서 메이크업을 받고 포토위드를 찍어요. 포토위드 때문에 우캉맨션 도착이 1시간 반쯤 늦어져요. 오후엔 푸둥 타워에서 일몰을 보고, 화이하이·신러루 쇼핑을 한 뒤 밤에 숙소 근처 마켓으로 돌아와요. 늦어지면 톈쯔팡을 먼저 빼세요.","stops":[{"t":"08:30","label":"숙소 출장 메이크업","cn":"Yan Yan 彩妆造型 (위챗 yanyan929273)","lat":31.2445891,"lon":121.4915797,"q":"Yan Yan 彩妆造型 上海","note":"호텔로 출장, 플래시가 세서 진하게","desc":"호텔로 출장 메이크업을 받아요. 채팅방에서 가장 많이 나온 곳은 Yan Yan 彩妆造型(위챗 yanyan929273)이에요. 스타일별 328/398/428위안, 예약금 100~200위안이라 위챗으로 미리 예약하세요. 포토위드는 플래시가 세서 메이크업은 진하게 해달라고 하세요. 알리페이는 200위안 이상 결제 시 수수료가 있으니 나눠서 결제하세요.","alts":[{"n":"이백게 李百蟹","c":"맛집, 근처","d":"게살국수 2인 세트 258위안, 게살비빔밥","pl":"pl-57"},{"n":"대호춘 大壶春","c":"맛집, 근처","d":"상하이식 생전바오 전문점. 생전바오, 미쉐린 빕 구르망","pl":"pl-60"},{"n":"그랜드마더 上海姥姥家常饭馆(九江路新店)","c":"맛집, 근처","d":"곽범이 간 홍소육 집. 매일 11:00–21:30. 26년 4월 중순 九江路 2층으로 이사. 추천 홍소육, 마파두부, 볶음밥","pl":"pl-75"},{"n":"2원페리 轮渡","c":"볼거리, 근처","d":"황푸강을 건너는 2위안 여객선. 동방명주 건너편","pl":"pl-22"}]},{"id":"photowith","t":"11:00","note":"15분 무제한 셀프 촬영, 원본 전부 위챗 제공","desc":"셀프 사진관 PHOTOWITH自助照相馆(何东旧居店)이에요. 15분 무제한 셀프 촬영, 원본은 전부 위챗으로 받고, 직접 보정한 4장을 인화해 줘요. 그린룸 239~379위안(3인 기준), 다른 부스 199~299위안이에요. 11:00~19:00, 평일 오전은 예약 없이도 가능하지만 위챗 photowith15로 미리 예약하면 안전해요. 초록 배경엔 흰 상의를 추천해요. 숙소에서 택시 약 15분이에요.","alts":[{"n":"jajainthemoment 자린느모먼트","c":"쇼핑, 근처","d":"미니멀 여성복·가죽백 브랜드. 10:00–20:00. 포토위드(陕西北路457号)와 같은 건물 11호楼","pl":"pl-127"},{"n":"대상 샌드위치 大象三明治 elephant3","c":"카페·간식, 근처","d":"망고산도","pl":"pl-106"},{"n":"자연사박물관 上海自然博物馆","c":"볼거리, 근처","d":"공룡 화석 등 자연사 전시가 있는 박물관. 무료예약","pl":"pl-5"},{"n":"스타벅스 리저브 로스터리 星巴克臻选上海烘焙工坊","c":"카페·간식, 근처","d":"스타벅스 프리미엄 로스터리 카페. 세계 최대 규모라는 노션 설명","pl":"pl-115"}]},{"id":"yuyuanlu","t":"오전","note":"포토위드 바로 서쪽, 카페·편집숍 산책","alts":[{"n":"대상 샌드위치 大象三明治 elephant3","c":"카페·간식, 근처","d":"망고산도","pl":"pl-106"},{"n":"jajainthemoment 자린느모먼트","c":"쇼핑, 근처","d":"미니멀 여성복·가죽백 브랜드. 10:00–20:00. 포토위드(陕西北路457号)와 같은 건물 11호楼","pl":"pl-127"},{"n":"Labelhood 蕾虎 (LABELHOOD Pillar)","c":"쇼핑, 근처","d":"중국 독립 디자이너 편집숍. Uma Wang, SHUSHU/TONG 등 국내 디자이너 브랜드. 富民路184号, 近长乐路","pl":"pl-125"},{"n":"COSMO RETRO 코스모 레트로","c":"쇼핑, 근처","d":"빈티지 숍. 옷·모자·가방·액세서리·장난감. 버버리 목도리 16만원대. 정안사역 8번 출구·富民路 일대 (정확한 번지 미확인)","pl":"pl-128"}]},{"id":"borjane","t":"오전","note":"포토위드와 같은 건물, 큰 집게핀으로 유명","alts":[{"n":"jajainthemoment 자린느모먼트","c":"쇼핑, 근처","d":"미니멀 여성복·가죽백 브랜드. 10:00–20:00. 포토위드(陕西北路457号)와 같은 건물 11호楼","pl":"pl-127"},{"n":"대상 샌드위치 大象三明治 elephant3","c":"카페·간식, 근처","d":"망고산도","pl":"pl-106"},{"n":"자연사박물관 上海自然博物馆","c":"볼거리, 근처","d":"공룡 화석 등 자연사 전시가 있는 박물관. 무료예약","pl":"pl-5"}]},{"id":"jingan","t":"오후","label":"정안사 (선택)","note":"선택 정류장, 포토위드에서 서쪽으로 약 2.5km","desc":"천년 고찰이에요. 황금빛 대웅보전과 불상이 인상적인 도심 사찰이에요. 포토위드에서 서쪽으로 약 2.5km라 시간이 남으면 들르고, 아니면 건너뛰고 우캉맨션으로 가세요.","alts":[{"n":"스타벅스 리저브 로스터리 星巴克臻选上海烘焙工坊","c":"카페·간식, 근처","d":"스타벅스 프리미엄 로스터리 카페. 세계 최대 규모라는 노션 설명","pl":"pl-115"},{"n":"자연사박물관 上海自然博物馆","c":"볼거리, 근처","d":"공룡 화석 등 자연사 전시가 있는 박물관. 무료예약","pl":"pl-5"},{"n":"Labelhood 蕾虎 (LABELHOOD Pillar)","c":"쇼핑, 근처","d":"중국 독립 디자이너 편집숍. Uma Wang, SHUSHU/TONG 등 국내 디자이너 브랜드. 富民路184号, 近长乐路","pl":"pl-125"},{"n":"COSMO RETRO 코스모 레트로","c":"쇼핑, 근처","d":"빈티지 숍. 옷·모자·가방·액세서리·장난감. 버버리 목도리 16만원대. 정안사역 8번 출구·富民路 일대 (정확한 번지 미확인)","pl":"pl-128"}]},{"id":"wukang","t":"오후 1시쯤","note":"포토위드 찍고 오후에 도착","alts":[{"n":"O.P.S. CAFE","c":"카페·간식, 1.6km","d":"계절 시그니처 커피, 스탠딩 카페","pl":"pl-108"},{"n":"아폴리 이타베이커리 APOLI ITABAKERY","c":"카페·간식, 근처","d":"해리포터 테마 베이커리, 우캉맨션 근처. 노션 표기는 APOLLO","pl":"pl-95"},{"n":"차지/차희 CHAGEE 霸王茶姬","c":"카페·간식, 근처","d":"밀크티 체인","pl":"pl-92"},{"n":"TAGI","c":"쇼핑, 근처","d":"소품·라이프스타일 숍. 우캉루·안푸루 일대 (정확한 번지 미확인)","pl":"pl-129"},{"n":"T12 Lab","c":"카페·간식, 근처","d":"아이스라떼, 스콘. 고덕지도 2026 그랜드 챔피언 카페, 중국 커피 TOP 100","pl":"pl-105"}]},{"id":"wukanglu","t":"오후","note":"우캉맨션 바로 옆, 카페·편집숍 거리","alts":[{"n":"아폴리 이타베이커리 APOLI ITABAKERY","c":"카페·간식, 근처","d":"해리포터 테마 베이커리, 우캉맨션 근처. 노션 표기는 APOLLO","pl":"pl-95"},{"n":"차지/차희 CHAGEE 霸王茶姬","c":"카페·간식, 근처","d":"밀크티 체인","pl":"pl-92"},{"n":"TAGI","c":"쇼핑, 근처","d":"소품·라이프스타일 숍. 우캉루·안푸루 일대 (정확한 번지 미확인)","pl":"pl-129"},{"n":"Honky Tonk Coffee","c":"카페·간식, 근처","d":"Tiger Bomb 시그니처 커피. 융캉루 쪽","pl":"pl-107"}]},{"id":"fanlou","t":"점심","note":"우캉맨션에서 약 1km. 오늘은 포토위드 때문에 점심이 2시쯤으로 늦어져요. 대안: 라오지스(홍소육, 파기름면, IAPM 3층)","alts":[{"n":"O.P.S. CAFE","c":"카페·간식, 2.0km","d":"계절 시그니처 커피, 스탠딩 카페","pl":"pl-108"},{"n":"T12 Lab","c":"카페·간식, 근처","d":"아이스라떼, 스콘. 고덕지도 2026 그랜드 챔피언 카페, 중국 커피 TOP 100","pl":"pl-105"},{"n":"쉬자후이도서관 徐家汇书院","c":"볼거리, 근처","d":"쉬자후이의 도서관·서점 복합 문화 공간.","pl":"pl-16"},{"n":"Honky Tonk Coffee","c":"카페·간식, 근처","d":"Tiger Bomb 시그니처 커피. 융캉루 쪽","pl":"pl-107"}]},{"id":"cafes","t":"오후","note":"산시난루역 7번 출구","alts":[{"n":"O.P.S. CAFE","c":"카페·간식, 300m","d":"계절 시그니처 커피, 스탠딩 카페","pl":"pl-108"},{"n":"라오지스 老吉士","c":"맛집, 800m","d":"홍소육, 파기름 볶음면. 채팅방 일정 수요일 점심 대안(IAPM 3층 지점도 있음)","pl":"pl-65"},{"n":"Captain George 风味博物馆","c":"카페·간식, 근처","d":"월드 커피 챔피언 카페, 아메리카노·라떼·시그니처 3종 세트","pl":"pl-109"},{"n":"3½ 三又二分之一","c":"카페·간식, 근처","d":"스페셜티 커피","pl":"pl-110"},{"n":"MIU LAB","c":"쇼핑, 근처","d":"상하이 디자이너 브랜드 + 유럽 빈티지 편집숍. 방문할 때마다 새로운 디자이너 브랜드를 발굴하는 곳","pl":"pl-123"}]},{"id":"tzf","t":"오후","alts":[{"n":"헌지우이치엔 양꼬치 (다푸루점)","c":"맛집, 1.2km","d":"자동으로 돌아가는 꼬치 그릴에 직원이 구워 주는 양꼬치 체인.","pl":"pl-49"},{"n":"라오지스 老吉士","c":"맛집, 1.3km","d":"홍소육, 파기름 볶음면. 채팅방 일정 수요일 점심 대안(IAPM 3층 지점도 있음)","pl":"pl-65"},{"n":"LUNABERRi 露娜贝丽","c":"카페·간식, 근처","d":"양쯔깐루(망고·자몽·그릭요거트)","pl":"pl-91"},{"n":"BAO'S PASTRY","c":"카페·간식, 근처","d":"에그타르트 (신천지 근처)","pl":"pl-98"},{"n":"폴럭스 POLLUX / Polux by Paul Pairet","c":"카페·간식, 근처","d":"프렌치 비스트로, 프렌치토스트 브런치, 테라스.","pl":"pl-103"}]},{"id":"kgov","t":"오후","note":"관람 시간 확인, 입장료 20위안","alts":[{"n":"라오지스 老吉士","c":"맛집, 1.6km","d":"홍소육, 파기름 볶음면. 채팅방 일정 수요일 점심 대안(IAPM 3층 지점도 있음)","pl":"pl-65"},{"n":"LUNABERRi 露娜贝丽","c":"카페·간식, 근처","d":"양쯔깐루(망고·자몽·그릭요거트)","pl":"pl-91"},{"n":"BAO'S PASTRY","c":"카페·간식, 근처","d":"에그타르트 (신천지 근처)","pl":"pl-98"},{"n":"폴럭스 POLLUX / Polux by Paul Pairet","c":"카페·간식, 근처","d":"프렌치 비스트로, 프렌치토스트 브런치, 테라스.","pl":"pl-103"},{"n":"THE LOOP","c":"볼거리, 근처","d":"신천지 옆 빨간 건물 단지. 장 누벨이 설계한 쇼핑·문화 공간(恒基·旭辉天地).","pl":"pl-32"}]},{"id":"tower","t":"16:30","note":"푸둥 타워 일몰, 미리 예매. 일몰 약 16:50","legMode":"metro","legText":"임시정부 근처에서 지하철로 루자쭈이역으로 이동해요. 택시는 약 15분.","alts":[{"n":"동방명주 东方明珠","c":"볼거리, 근처","d":"구슬 두 개가 꿰인 모양의 방송탑. 전망대와 유리 바닥이 있는 푸둥 랜드마크.","pl":"pl-7"},{"n":"진마오타워 金茂大厦","c":"볼거리, 근처","d":"푸둥 3대 고층 빌딩 중 하나 (상하이타워·월드파이낸셜센터와 함께)","pl":"pl-41"},{"n":"푸동미술관 浦东美术馆","c":"볼거리, 근처","d":"루자쭈이 강변 미술관","pl":"pl-45"},{"n":"상해해양수족관 上海海洋水族馆","c":"볼거리, 근처","d":"루자쭈이 해양 수족관 (동방명주 옆)","pl":"pl-48"},{"n":"The Stage 전망대 The Stage 观景台","c":"볼거리, 근처","d":"88층 바, 상하이 최고 야경 전망대라는 노션 설명","pl":"pl-21"}]},{"t":"저녁","label":"화이하이·신러루 쇼핑","cn":"淮海中路 · 新乐路","lat":31.2206,"lon":121.4515,"q":"上海 淮海中路 TX淮海","legMode":"metro","legText":"타워에서 2호선 루자쭈이역 → 산시난루역, 화이하이·신러루 쇼핑 거리로. 택시는 약 20분.","desc":"릴스에서 본 쇼핑 스폿들이 화이하이중루와 신러루에 모여 있어요. 타워에서 돌아오는 길에 한 번에 돌아요. ENG·LSOUL(TX화이하이, 淮海中路523号), 빅토리아시크릿 화이하이 플래그십(淮海中路728号), 스위트칠링(新乐路80号 2층)·베이스먼트FG(新乐路82号), MASONPRINCE(淮海中路528号). 가오더에서 중국어 이름으로 검색하면 돼요. PAPI LAV 쇼룸(南苏州路933号)은 와이탄 쪽이라 이날 동선에서 빠져요.","alts":[{"n":"LUNABERRi 露娜贝丽","c":"카페·간식, 근처","d":"양쯔깐루(망고·자몽·그릭요거트)","pl":"pl-91"},{"n":"BAO'S PASTRY","c":"카페·간식, 근처","d":"에그타르트 (신천지 근처)","pl":"pl-98"},{"n":"폴럭스 POLLUX / Polux by Paul Pairet","c":"카페·간식, 근처","d":"프렌치 비스트로, 프렌치토스트 브런치, 테라스.","pl":"pl-103"},{"n":"THE LOOP","c":"볼거리, 근처","d":"신천지 옆 빨간 건물 단지. 장 누벨이 설계한 쇼핑·문화 공간(恒基·旭辉天地).","pl":"pl-32"}]},{"id":"xtd","t":"저녁 (가볍게)","note":"가볍게 지나가기. 곰돌이 컵 카페 13DE MARZO도 신천지에 있어요. 근처: POLUX, COYA, LE LABO, 더 페닌슐라 카페","legMode":"walk","legText":"신러루에서 신천지까지 도보 약 10분.","desc":"옛 골목 주택(석고문)을 고친 카페, 레스토랑 거리. 친구가 말한 유럽식 거리에 커피 많은 곳이 여기예요. 수요일은 타워 일몰과 쇼핑 뒤라 신천지는 가볍게만 둘러봐요. 저녁은 여기서 간단히 해결해도 돼요.","alts":[{"n":"헌지우이치엔 양꼬치 (다푸루점)","c":"맛집, 근처","d":"자동으로 돌아가는 꼬치 그릴에 직원이 구워 주는 양꼬치 체인.","pl":"pl-49"},{"n":"라오지스 老吉士","c":"맛집, 1.6km","d":"홍소육, 파기름 볶음면. 채팅방 일정 수요일 점심 대안(IAPM 3층 지점도 있음)","pl":"pl-65"},{"n":"LUNABERRi 露娜贝丽","c":"카페·간식, 근처","d":"양쯔깐루(망고·자몽·그릭요거트)","pl":"pl-91"},{"n":"BAO'S PASTRY","c":"카페·간식, 근처","d":"에그타르트 (신천지 근처)","pl":"pl-98"},{"n":"THE LOOP","c":"볼거리, 근처","d":"신천지 옆 빨간 건물 단지. 장 누벨이 설계한 쇼핑·문화 공간(恒基·旭辉天地).","pl":"pl-32"}]},{"id":"xmas","t":"밤 8시쯤","note":"12/16 예약, 22시까지. 끝나면 걸어서 숙소로","alts":[{"n":"이백게 李百蟹","c":"맛집, 300m","d":"게살국수 2인 세트 258위안, 게살비빔밥","pl":"pl-57"},{"n":"대호춘 大壶春","c":"맛집, 근처","d":"상하이식 생전바오 전문점. 생전바오, 미쉐린 빕 구르망","pl":"pl-60"},{"n":"그랜드마더 上海姥姥家常饭馆(九江路新店)","c":"맛집, 근처","d":"곽범이 간 홍소육 집. 매일 11:00–21:30. 26년 4월 중순 九江路 2층으로 이사. 추천 홍소육, 마파두부, 볶음밥","pl":"pl-75"},{"n":"RENATHING 레나띵","c":"쇼핑, 근처","d":"90년대 미니멀리즘 여성복. 명품 1/5 가격 가죽 재킷, 선글라스. 위층에 명품 빈티지 + 세컨드 라인도 있음","pl":"pl-126"},{"n":"홍쿠이지아 红盔甲·小龙虾","c":"맛집, 근처","d":"마늘 룽샤 ¥198, XO 볶음밥, 면 추가 필수. 노션 표기는 盔甲·小龙虾(마라롱샤)","pl":"pl-53"}]}]},
     {d:"목",dt:"12/17",title:"디즈니랜드 하루",note:"다음 날 아침 출국이라 짐은 수요일 밤에 미리 싸 두세요.",stops:[
-      {id:"disney",t:"종일",legMode:"taxi",legText:"숙소에서 택시 약 40~50분(추천), 지하철은 11호선 디즈니역까지 1시간 이상",link:"#disney",linkText:"디즈니랜드 섹션에서 팁, 반입 금지 물품 보기"},
-      {t:"밤",label:"숙소에서 털게 배달",legMode:"taxi",legText:"디즈니에서 숙소까지 택시 약 40~50분",desc:"지친 날 숙소에서 메이투안으로 털게(大闸蟹)를 시켜 먹어요.",q:"阳澄湖大闸蟹 清蒸",link:"#delivery",linkText:"배달 음식 섹션에서 주문 방법 보기"}]},
+      {id:"disney",t:"종일",legMode:"taxi",legText:"숙소에서 택시 약 40~50분(추천), 지하철은 11호선 디즈니역까지 1시간 이상",link:"#disney",linkText:"디즈니랜드 섹션에서 팁, 반입 금지 물품 보기",alts:[{"n":"디즈니스토어 迪士尼商店","c":"볼거리, 근처","d":"디즈니 공식 굿즈 스토어.","pl":"pl-26"}]},
+      {t:"밤",label:"숙소에서 털게 배달",legMode:"taxi",legText:"디즈니에서 숙소까지 택시 약 40~50분",desc:"지친 날 숙소에서 메이투안으로 털게(大闸蟹)를 시켜 먹어요.",q:"阳澄湖大闸蟹 清蒸",link:"#delivery",linkText:"배달 음식 섹션에서 주문 방법 보기",alts:[{"n":"지리우따런 鸡柳大人","c":"배달, 근처","d":"닭안심 튀김, 감자튀김 배달 간식","pl":"pl-132"},{"n":"과일 배달 切果NOW","c":"배달, 근처","d":"손질 과일 소량 배달, 하미과 추천","pl":"pl-133"},{"n":"Ms.Juan","c":"배달, 근처","d":"마시멜로우 에그롤 배달 디저트","pl":"pl-136"}]}]},
     {d:"금",dt:"12/18",title:"출국",note:"",stops:[
-      {id:"mine",t:"오전",label:"체크아웃, 공항",note:"돌아오는 편이 정해지면 공항과 출발 시간을 맞춰 넣을게요. 푸둥이면 차로 약 50분, 홍차오면 약 30~40분"}]}
+      {id:"mine",t:"오전",label:"체크아웃, 공항",note:"돌아오는 편이 정해지면 공항과 출발 시간을 맞춰 넣을게요. 푸둥이면 차로 약 50분, 홍차오면 약 30~40분",alts:[{"n":"이백게 李百蟹","c":"맛집, 근처","d":"게살국수 2인 세트 258위안, 게살비빔밥","pl":"pl-57"},{"n":"대호춘 大壶春","c":"맛집, 근처","d":"상하이식 생전바오 전문점. 생전바오, 미쉐린 빕 구르망","pl":"pl-60"},{"n":"그랜드마더 上海姥姥家常饭馆(九江路新店)","c":"맛집, 근처","d":"곽범이 간 홍소육 집. 매일 11:00–21:30. 26년 4월 중순 九江路 2층으로 이사. 추천 홍소육, 마파두부, 볶음밥","pl":"pl-75"},{"n":"2원페리 轮渡","c":"볼거리, 근처","d":"황푸강을 건너는 2위안 여객선. 동방명주 건너편","pl":"pl-22"}]}]}
   ];
-  var CATN={food:"맛집",cafe:"카페, 바",see:"볼거리",snack:"간식"};
+  var CATN={food:"맛집",cafe:"카페, 바",see:"볼거리",snack:"간식",shop:"쇼핑"};
   function pById(id){for(var i=0;i<places.length;i++)if(places[i].id===id)return places[i];return null;}
   function catOf(p){if(p.type==="alt")return (CATN[p.cat]||"볼거리")+", 구글 후기 기준";return p.type==="sight"?"관광지":(CATN[p.cat||CATMAP[p.id]||"see"]||"볼거리");}
   function fmtD(d){return d<1?(Math.round(d*10)*100)+"m":d.toFixed(1)+"km";}
@@ -1144,7 +1932,7 @@ details.morer summary{cursor:pointer;font-size:13px;color:var(--muted);margin-to
     return {p:p,name:st.label||(p?p.name:""),cn:st.cn||(p?p.cn:""),lat:st.lat!=null?st.lat:(p?p.lat:null),lon:st.lon!=null?st.lon:(p?p.lon:null),desc:st.desc||(p?(p.type==="hotel"?(p.stayDesc||""):(p.desc||p.brief)):""),q:st.q||(p?(p.q||p.name):st.label)};}
   function nearby(lat,lon,ex){var a=xy(lat,lon);return places.filter(function(p){return p.lat!=null&&p.type!=="hotel"&&ex.indexOf(p.id)<0;}).map(function(p){var b=xy(p.lat,p.lon);return {p:p,d:Math.hypot(a[0]-b[0],a[1]-b[1])};}).filter(function(o){return o.d<=2.0;}).sort(function(x,y){return x.d-y.d;}).slice(0,5);}
   var curDay=0;
-  var LGM={walk:"도보 추천",taxi:"택시 추천",metro:"지하철 추천",both:"도보 또는 택시"};
+  var LGM={walk:"도보 추천",taxi:"택시 추천",metro:"지하철 추천",both:"도보 또는 택시",bus:"투어 버스"};
   function legInfo(a,b){var p=xy(a.lat,a.lon),q=xy(b.lat,b.lon);var d=Math.hypot(p[0]-q[0],p[1]-q[1])*1.3;if(d<0.12)return null;
     var w=Math.max(1,Math.round(d/4.5*60)),t=Math.max(8,Math.round(d/22*60+5));
     if(d<=1.5)return {mode:"walk",text:fmtD(d)+", 도보 약 "+w+"분"};
@@ -1178,8 +1966,11 @@ details.morer summary{cursor:pointer;font-size:13px;color:var(--muted);margin-to
       b+='<div>'+photoBtns(I.q)+'</div>';
       if(I.lat!=null)b+=mapLinks({lat:I.lat,lon:I.lon,cn:I.cn,name:I.name},p&&p.lat!=null&&!p.nopin?p.id:null);
       if(st.link)b+='<p style="margin-top:10px"><a href="'+st.link+'">'+esc(st.linkText)+'</a></p>';
-      if(I.lat!=null&&st.id!=="disney"&&st.id!=="mine"){var nb=nearby(I.lat,I.lon,ex.concat(st.id?[st.id]:[]));
-        if(nb.length){b+='<div class="alts"><h4>근처 대안</h4>'+nb.map(function(o){var q=o.p;return '<div class="alt"><b>'+esc(q.name)+'</b><span class="acat">'+esc(catOf(q))+', '+fmtD(o.d)+'</span><p>'+esc(firstSentence(q.desc))+'</p><div class="links"><a target="_blank" rel="noopener" href="'+esc("https://www.google.com/search?tbm=isch&q="+encodeURIComponent(q.q||q.name))+'">사진</a>'+(pinEls[q.id]?'<button type="button" class="lk" data-sel="'+q.id+'">지도에서 보기</button>':'')+'</div></div>';}).join('')+'</div>';}}
+      var altH='';
+      if(st.alts&&st.alts.length){altH='<div class="alts"><h4>근처 대안</h4>'+st.alts.map(function(a){return '<div class="alt"><b>'+esc(a.n)+'</b><span class="acat">'+esc(a.c)+'</span><p>'+esc(a.d)+'</p><div class="links"><a href="#'+a.pl+'">장소 리스트에서 보기</a></div></div>';}).join('')+'</div>';}
+      else if(I.lat!=null&&st.id!=="disney"&&st.id!=="mine"){var nb=nearby(I.lat,I.lon,ex.concat(st.id?[st.id]:[]));
+        if(nb.length){altH='<div class="alts"><h4>근처 대안</h4>'+nb.map(function(o){var q=o.p;return '<div class="alt"><b>'+esc(q.name)+'</b><span class="acat">'+esc(catOf(q))+', '+fmtD(o.d)+'</span><p>'+esc(firstSentence(q.desc))+'</p><div class="links"><a target="_blank" rel="noopener" href="'+esc("https://www.google.com/search?tbm=isch&q="+encodeURIComponent(q.q||q.name))+'">사진</a>'+(pinEls[q.id]?'<button type="button" class="lk" data-sel="'+q.id+'">지도에서 보기</button>':'')+'</div></div>';}).join('')+'</div>';}}
+      if(altH)b+=altH;
       li.innerHTML='<button type="button" class="sh" aria-expanded="false"><span class="snum">'+(k+1)+'</span><span class="stitle"><span class="stime">'+esc(st.t||'')+'</span><b>'+esc(I.name)+'</b>'+(I.cn?'<span class="scn">'+esc(I.cn)+'</span>':'')+'</span></button><div class="sbody">'+b+'</div>';
       li.querySelector(".sh").addEventListener("click",function(){var o=!li.classList.contains("open");li.classList.toggle("open",o);this.setAttribute("aria-expanded",o?"true":"false");
         var dp=document.getElementById("dpins"),any=false;
@@ -1245,5 +2036,52 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(function () {});
   });
 }
-</script></body>
+</script><script>
+(function(){
+  var list=document.getElementById('placeList');
+  if(!list) return;
+  var items=Array.prototype.slice.call(list.querySelectorAll('article.plitem'));
+  var q=document.getElementById('plSearch');
+  var tabs=document.getElementById('plTabs');
+  var only2=document.getElementById('plOnly2');
+  var count=document.getElementById('plCount');
+  var cat='all', two=false;
+  function apply(){
+    var needle=(q.value||'').trim().toLowerCase();
+    var vis=0;
+    items.forEach(function(el){
+      var ok=true;
+      if(cat!=='all' && el.dataset.cat!==cat) ok=false;
+      if(two && (+el.dataset.src||0)<2) ok=false;
+      if(needle && (el.dataset.text||'').indexOf(needle)<0) ok=false;
+      el.style.display=ok?'':'none';
+      if(ok) vis++;
+    });
+    Array.prototype.forEach.call(list.querySelectorAll('h3.spcat'),function(h){
+      var n=h.nextSibling, any=false;
+      while(n && n.tagName!=='H3'){
+        if(n.tagName==='ARTICLE' && n.style.display!=='none'){ any=true; break; }
+        n=n.nextSibling;
+      }
+      h.style.display=any?'':'none';
+    });
+    count.textContent='144곳 중 '+vis+'곳';
+  }
+  tabs.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    cat=b.dataset.cat;
+    Array.prototype.forEach.call(tabs.querySelectorAll('button'),function(x){
+      x.setAttribute('aria-selected', x===b ? 'true' : 'false');
+    });
+    apply();
+  });
+  only2.addEventListener('click',function(){
+    two=!two;
+    only2.setAttribute('aria-pressed', two ? 'true' : 'false');
+    apply();
+  });
+  q.addEventListener('input', apply);
+})();
+</script>
+</body>
 </html>
